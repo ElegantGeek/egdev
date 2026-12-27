@@ -1,6 +1,6 @@
-# egdev V2.1.0 开发文档
+# egdev V2.1.1 开发文档
 
-- 版本：V2.1.0（设计基线 V2.0.0；V2.0.1 为 EGS 自审修补；V2.1.0 第 3 步改为 agent 通读索引自主判断候选）
+- 版本：V2.1.1（设计基线 V2.0.0；V2.0.1 为 EGS 修补；V2.1.0 agent 自主判断候选；V2.1.1 为 EGS 4.0.0 审查精简）
 - 日期：2026-12-27
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`
@@ -126,7 +126,7 @@ egdev 是通用的项目开发规范（不限定平台）：入口先用全局�
 3. **匹配**：通读 `skills-index.json`（`name / summary / domains` 只作参考），结合项目类型、阶段与需求自行判断该推荐哪些 skill——不局限于需求字面关键词，主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程）；按领域分组、每组 2–4 个候选并按相关度排序；不写死清单；无候选 → 跳过第 4 步进第 5 步并在 `F` 注明。
 4. **询问**：`interaction_ask` 按领域多选确认，遵守 `ASK`；勾选项并入 `C`。
 5. **执行 + 偏差审计**：读 `C` 内最新 `SKILL.md` → 偏差审计 → 按偏差修 → 并行（`parallel_subagents=true` 时）/ 串行执行 → 集成校验；未实测项写 `F`「待验证 / 遗留」。
-6. **落规范**：写 / 增量更新 `F` 并登记 `projects.json`；含项目信息、已启用 skill、约定、偏差审计、待验证 / 遗留、**引用清单（关于页展示）**。
+6. **落规范**：按下方模板写 / 增量更新 `F`，并登记 `projects.json`。
 7. **汇报 + 收尾核对**：报 `F` 路径、已启用 skill、偏差与修复、跳过项、待验证 / 遗留；**必查项目「关于」页面（或同类关于 / 致谢区块）已按引用清单展示全部引用过的项目与组件（EG 系列 + 第三方开源，名称 + 一句说明）**。
 
 ---
@@ -263,7 +263,7 @@ egdev 是通用的项目开发规范（不限定平台）：入口先用全局�
 ## 10. 红线
 
 1. 用户点名 / 选中 egdev 即按本流程执行，不只解释；开发请求先选型后动代码。
-2. 候选来自 `E/skills-index.json` 实时匹配，不写死清单；索引只认环境 skill 根目录（内置 `.skills` + user `.user_skills` + connector），不认项目内副本。
+2. 候选来自 `E/skills-index.json` 当前索引，不写死清单；索引只认环境 skill 根目录，不认项目内副本。
 3. 不替用户猜测勾选，`C` 外 skill 不读不引入依赖；`ASK` 是硬约束，未回复不落 `F`。
 4. 不伪造验证：未实测 / 未构建标「待验证」，结论以实际命令输出为准。
 5. 数据只写 `E` 与 `F`；`F` 已存在先读后增量改，不覆盖既有规则。
@@ -280,6 +280,7 @@ egdev 是通用的项目开发规范（不限定平台）：入口先用全局�
 | V2.0.0 | 2026-12-27 | 新增全局数据目录 `~/.egdev/`（config / skills-index / projects）与增量刷新；`projects.json` 登记继承；偏差审计；`AGENTS.md` 模板与红线升级；新增「引用清单（关于页展示）」与第 7 步关于页收尾核对（来源：两篇 egdev 实战复盘 + 用户补充需求） |
 | V2.0.1 | 2026-12-27 | EGS 自审修补：description 补「有新领域才补选」；第 2 步补「登记 skill 并入 `C`」；第 3 步明确「按领域分组、每组 2–4 个并按相关度排序」；第 5 步补 `parallel_subagents=true` 并行条件；键 `E` 的 `projects.json` 末项明确为「更新时间」；文档同步修正 |
 | V2.1.0 | 2026-12-27 | 强化候选自主性：第 3 步改为 agent 通读 `skills-index`（`name / summary / domains` 仅作参考），结合项目类型、阶段与需求自行判断候选，不局限于需求字面关键词、主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程），不写死清单；description 同步；文档与 README 同步 |
+| V2.1.1 | 2026-12-27 | EGS 4.0.0 审查修补（无能力变化）：第 6 步压缩为「按下方模板写 / 增量更新 `F`，并登记 `E/projects.json`」消除与模板 / 键 `E` 的重复；红线 2 去掉与第 1 步重复的 skill 根列举，「实时匹配」改为「当前索引」；第 3 步删去领域→skill 映射示例，明确不按领域关键词机械映射、一律以索引现查为准；文档 / README 同步 |
 
 ---
 
@@ -287,8 +288,8 @@ egdev 是通用的项目开发规范（不限定平台）：入口先用全局�
 
 - 全局初始化已实际执行，生成 `~/.egdev/`：
   - `~/.egdev/config.json`：`version_policy=最新版`、`parallel_subagents=true`、`schema_version=1`、`initialized_at=2026-12-27T11:13:08+08:00`
-  - `~/.egdev/skills-index.json`：`skill_count=118`（builtin 105 + user 12 + connector 1）
+  - `~/.egdev/skills-index.json`：`skill_count=120`（builtin 105 + user 14 + connector 1）
   - `~/.egdev/projects.json`：`projects={}`（尚无项目登记）
 - 三个 JSON 文件经 `json.load` 解析通过。
-- egdev `SKILL.md` 经 `egs-lint`（EGS 3.7.2）机械检查：全部硬项 PASS，两处版本号 `V2.1.0` / `2.1.0` 一致；description 881 字（≤1024）。
-- 增量刷新实测：每次修改 egdev 后重跑增量刷新，仅 `egdev` 一项 hash 更新（与现文件一致），其余 117 项跳过，`skill_count` 仍为 118。
+- egdev `SKILL.md` 经 `egs-lint` 0.3.0（spec EGS 4.0.0）机械检查：H1–H7 全部 PASS，两处版本号 `V2.1.1` / `2.1.1` 一致；description 881 字（≤1024），正文非空 26 行，7 步均含出口；sha256 `995dbf0f324a`。
+- 增量刷新实测：按 hash 比对，仅 `egbox`（1.1.0）、`egdev`（2.1.1）、`egr`（15.4.0）、`egs`（4.0.0）、`egui`（1.8.1）5 项更新 version / summary / domains / hash，其余 115 项跳过，`skill_count` 仍为 120。
