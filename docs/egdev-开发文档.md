@@ -4,7 +4,7 @@
 - 日期：2026-12-28
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`（`config.json` + `skills-index.json` 归 egindex；`projects.json` 归 egspec）
-- 配套 skill：`egindex` V1.0.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.0.0、`egabout` V1.0.0（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
+- 配套 skill：`egindex` V1.0.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）、`egabout` V1.0.0（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
 - 总设计文档：`egdev-V3-拆分开发文档.md`
 - 复盘来源：「MiHomeMcp v1.6.1 复盘」、「米家桥 v5.2.0 复盘」（V2 时代）
 
@@ -20,7 +20,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 |---|---|---|---|---|
 | `egdev` | V3.0.0 | 调度：刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报 | 无自有数据 | 无（调子 CLI + 读子 SKILL.md） |
 | `egindex` | V1.0.1 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
-| `egspec` | V1.0.0 | 项目开发规范文件 `AGENTS.md` 与 `~/.egdev/projects.json`：继承检查 / 落规范 / 登记 / 校验 | `~/.egdev/projects.json`、项目 `AGENTS.md` | `egspec show/register/validate` |
+| `egspec` | V1.1.0 | 项目开发规范文件 `AGENTS.md` 与 `~/.egdev/projects.json`：继承检查 / 落规范 / 登记 / 校验 | `~/.egdev/projects.json`、项目 `AGENTS.md` | `egspec show/register/validate` |
 | `egabout` | V1.0.0 | 关于页引用清单：扫依赖 / 核对缺项 / 列引用清单 / 补写关于页（可单独用于老项目） | 只读 `AGENTS.md` + 项目文件 | `egabout scan/check/list` |
 
 ### 1.2 拆分动机
@@ -189,7 +189,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 |---|---|---|---|---|
 | `egdev` | V3.0.0 | **PASS**（H1–H7） | 472 | 7 步均含出口；正文 30 非空行；sha256 `05ed660f1a23` |
 | `egindex` | V1.0.1 | **PASS**（H1–H7） | 428 | 单正文 + PROG 1 项 `egindex.py`；正文 26 行；sha256 `84f1626fcf50` |
-| `egspec` | V1.0.0 | **PASS**（H1–H7） | 343 | 单正文 + PROG 1 项 `egspec.py`；正文 30 行 |
+| `egspec` | V1.1.0 | **PASS**（H1–H7） | 343 | 单正文 + PROG 1 项 `egspec.py`；正文 19 行；sha256 `bce54b1331d9` |
 | `egabout` | V1.0.0 | **PASS**（H1–H7） | 437 | 单正文 + PROG 1 项 `egabout.py`；正文 21 行 |
 
 合计 4 个：PASS 4 · FAIL 0；4 个 frontmatter 均仅 `name/description/metadata`，owner `ElegantGeek`，0 处本机绝对路径。
@@ -209,4 +209,4 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 ### 10.4 本地仓库与远端
 
 - 本地 egdev 仓库（`docs/` 与 `SKILL.md`、`README.md`）：`SKILL.md`（V3.0.0）、`README.md`、`docs/egdev-开发文档.md`、`docs/egdev-修复文档.md` 已同步；commit 并推送到 `ElegantGeek/egdev` main（commit hash 见交付汇报）。
-- `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.0.1，2026-12-28 EGS 审查修补）；`egspec` / `egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
+- `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.0.1，2026-12-28 EGS 审查修补）；`egspec` 已建独立仓库 `ElegantGeek/egspec`（`SKILL.md` + `egspec.py` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。

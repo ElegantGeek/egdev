@@ -7,7 +7,7 @@
 egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、不抄子 skill 内容。接开发 / 开新项目请求时按序派活：
 
 - **egindex**（V1.0.1，[ElegantGeek/egindex](https://github.com/ElegantGeek/egindex)）：维护 `~/.egdev/config.json` + `skills-index.json`，CLI `init / refresh / query / brief / stat`。
-- **egspec**（V1.0.0）：维护项目根 `AGENTS.md` 与 `~/.egdev/projects.json`，CLI `show / register / validate`。
+- **egspec**（V1.1.0，[ElegantGeek/egspec](https://github.com/ElegantGeek/egspec)）：维护项目根 `AGENTS.md` 与 `~/.egdev/projects.json`，CLI `show / register / validate`。
 - **egabout**（V1.0.0）：核对 / 整理项目「关于」页引用清单（EG 系列 + 第三方开源），CLI `scan / check / list`，可单独用于老项目。
 
 三个子 skill 各有独立 `SKILL.md` 与零依赖 python3 CLI（装 `~/.local/bin`，源码在各自 skill 目录）。
@@ -67,7 +67,7 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 ## 版本
 
 - **V3.0.0**（当前）：拆分重构——egdev 降为纯调度；索引 / 规范文件 / 关于页拆给 egindex / egspec / egabout（各带零依赖 CLI）；`~/.egdev/` 数据兼容不迁移。
-  - 子 skill 版本：egindex V1.0.1（独立仓库 ElegantGeek/egindex，2026-12-28 EGS 审查修补）；egspec V1.0.0；egabout V1.0.0。
+  - 子 skill 版本：egindex V1.0.1（独立仓库 ElegantGeek/egindex，2026-12-28 EGS 审查修补）；egspec V1.1.0（独立仓库 ElegantGeek/egspec，2026-12-28 EGS 审查修补）；egabout V1.0.0。
 - V2.1.1：EGS 4.0.0 审查精简。
 - V2.1.0：强化候选自主性（agent 通读索引自判、不写死清单）。
 - V2.0.1：EGS 审查修补。
