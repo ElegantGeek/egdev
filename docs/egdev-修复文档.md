@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V2.1.1）
+# egdev 修复文档（V1.1.1 → V3.0.0）
 
-- 日期：2026-12-27
-- 修复对象：`.user_skills/egdev/SKILL.md`
-- 当前版本：V2.1.1（V2.0.0 落地 R1–R15，V2.0.1 为 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 为 EGS 4.0.0 审查精简）
+- 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
+- 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度；同时拆出 `egindex` / `egspec` / `egabout` 三个新 skill）
+- 当前版本：V3.0.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -225,3 +225,22 @@
 
 - 复核：未发现写死清单 / 字段机械匹配（第 3 步为通读索引自主判断，示例仅作参考；`F` 固定区块为用户点名要求）；无新增硬性必查领域 / 必问题目。
 - 状态：已修复（V2.1.1），egs-lint 0.3.0（EGS 4.0.0）PASS。
+
+---
+
+## 5. V3.0.0 拆分重构记录（major：单体 → 纯调度 + 三 skill）
+
+> 触发：V2 的 egdev 同时承担调度、索引协议、`AGENTS.md` 模板、关于页核对，正文膨胀、职责不单点、不可独立复用；按 EGS V4.1.1「职责优先 + 单正文 + PROG 程序化」拆分为 1 调度 + 3 能力 skill。总设计见 `egdev-V3-拆分开发文档.md`。
+
+| # | V2.1.1 问题 | V3.0.0 处理 | 落点 |
+|---|---|---|---|
+| M1 | 索引初始化 / 增量刷新 / 匹配规则写死在 egdev 正文，无法单独复用与程序化 | 拆出 **egindex** V1.0.0：拥有 `~/.egdev/config.json` + `skills-index.json`，零依赖 CLI `init / refresh / query / brief / stat`；SKILL.md 只写何时调、怎么读、失败怎么办 | egindex |
+| M2 | `AGENTS.md` 模板、继承检查、登记写死在 egdev 正文 | 拆出 **egspec** V1.0.0：拥有 `AGENTS.md` + `~/.egdev/projects.json`，CLI `show / register / validate`；六块模板归 egspec | egspec |
+| M3 | 关于页引用清单核对只是第 7 步一句话，无法单独用于老项目 | 拆出 **egabout** V1.0.0：CLI `scan / check / list`，可单独核对 / 补写关于页与引用清单 | egabout |
+| M4 | egdev 调度流与能力细节耦合 | **egdev V3.0.0 仿 eglink 纯调度**：键 `I / S / A / C / ASK`，7 步（刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报），只定先后、派活与失败去向，不抄子 skill 内容 | egdev SKILL.md |
+| M5 | 失败分支散落 | 新增失败去向总表：egindex 失败报错停 / egspec 失败退化人工判断 / validate FAIL 补齐重验 / egabout FAIL 补写重跑 / 子 skill 未装报缺停不手写替代 | egdev §3.1 |
+| M6 | V2 开发文档 `projects.json` 字段写 `f` 与实际 `agents_md` 不符 | V3 文档与 egspec 以实际 `agents_md` 为准，保持数据兼容不迁移 | 文档 / egspec |
+| M7 | 选型自主性要求可能被拆分后弱化 | 保留第 3 步「agent 通读索引自判、不按字面关键词机械匹配、主动补全未提但值得问的能力（如新项目是否走 EGR 发布流程）、不写死清单」，`ASK` 硬限制照留 | egdev 流程 3 / ASK |
+| M8 | 红线可能随拆分丢失 | 保留：点名即执行、先选型后动代码、不伪造验证、`C` 外不读不引入、不替用户选、数据只写 `~/.egdev/` 与 `F`；新增「只调度不内联替代」 | egdev 红线 |
+
+- 状态：已落地（V3.0.0）；4 个 SKILL.md 全过 `egs-lint`（0.4.2 / EGS 4.1.1），CLI 实测与验收结论见 `egdev-开发文档.md` §10 与三个子 skill 开发文档。
