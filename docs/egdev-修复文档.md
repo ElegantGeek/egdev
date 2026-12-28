@@ -2,7 +2,7 @@
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度；同时拆出 `egindex` / `egspec` / `egabout` 三个新 skill）
-- 当前版本：V3.4.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗）
+- 当前版本：V3.4.1（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -338,3 +338,16 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 615 字）；完整 EGS 审查通过；`~/.egdev` 索引已 refresh（egdev 3.3.1 → 3.4.0）。
 - 状态：已落地（V3.4.0）。
+
+---
+
+## 12. V3.4.1 子项目边界明确记录（patch）
+
+> 触发：用户确认（2026-12-28）——egdev 的子项目 / 对接项目**只有两个：egindex（`I`）与 egspec（`S`）**；egui、eglc、egm、egk、egr、egabout 等都不是 egdev 的子项目，只是从索引选进 `C` 的候选执行 skill。
+
+| # | V3.4.0 问题 | V3.4.1 处理 | 落点 |
+|---|---|---|---|
+| X1 | 职责段 / 键节 / README / 开发文档把 egindex、egspec、egabout 并称「三个子 skill」，边界不清 | SKILL.md 职责段与键节新增「固定对接的子项目只有两个：egindex（`I`）与 egspec（`S`）；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是候选执行 skill，不是子项目」；description 同步一句；README / 开发文档同步改口径（egabout 仅候选 skill） | description、职责段、键节、README、开发文档 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 677 字）；完整 EGS 审查通过；`~/.egdev` 索引已 refresh（egdev 3.4.0 → 3.4.1；仅跑 CLI，不动 egindex 本体）。
+- 状态：已落地（V3.4.1）。

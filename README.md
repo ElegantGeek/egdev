@@ -1,16 +1,16 @@
 # egdev
 
-通用项目开发调度 skill（当前版本 V3.4.0，纯调度）：把「索引 / 规范文件 / 关于页」拆给 egindex、egspec、egabout 三个能力 skill，egdev 只定先后、派活与失败去向；egabout 只是索引里的普通候选，由 agent 在选型时自行判断是否推荐。
+通用项目开发调度 skill（当前版本 V3.4.1，纯调度）：**固定对接的子项目只有 egindex 与 egspec 两个**（索引 / 规范文件），egdev 只定先后、派活与失败去向；egabout、egui、eglc、egm、egk、egr 等其他 skill 只是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目（egabout 是否参与由选型判断与用户勾选决定）。
 
 ## 定位
 
 egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、不抄子 skill 内容。接开发 / 开新项目请求时按序派活：
 
-- **egindex**（V1.1.1，[ElegantGeek/egindex](https://github.com/ElegantGeek/egindex)）：维护 `~/.egdev/config.json` + `skills-index.json`，CLI `init / refresh / query / brief / stat`。
+- **egindex**（V1.2.0，[ElegantGeek/egindex](https://github.com/ElegantGeek/egindex)）：维护 `~/.egdev/config.json` + `skills-index.json`，CLI `init / refresh / query / brief / stat`。
 - **egspec**（V1.1.0，[ElegantGeek/egspec](https://github.com/ElegantGeek/egspec)）：维护项目根 `AGENTS.md` 与 `~/.egdev/projects.json`，CLI `show / register / validate`。
 - **egabout**（V1.0.1）：核对 / 整理项目「关于」页引用清单（EG 系列 + 第三方开源），CLI `scan / check / list`，可单独用于老项目。
 
-三个子 skill 各有独立 `SKILL.md` 与零依赖 python3 CLI（装 `~/.local/bin`，源码在各自 skill 目录）。
+两个固定子项目（egindex、egspec）各有独立 `SKILL.md` 与零依赖 python3 CLI（装 `~/.local/bin`，源码在各自 skill 目录）；egabout 同样自带 CLI 但它只是候选执行 skill，不属于 egdev 子项目。
 
 ## 核心流程（8 步纯调度）
 
@@ -25,7 +25,7 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 
 ## 安装
 
-1. `SKILL.md` 放 `.user_skills/egdev/SKILL.md`；三个子 skill 各自放入 `.user_skills/<name>/`（含 SKILL.md 与 CLI 源码），并在 `~/.local/bin/` 放 `egindex` / `egspec` / `egabout` 可执行入口（或符号链接）。
+1. `SKILL.md` 放 `.user_skills/egdev/SKILL.md`；固定子项目 egindex、egspec 各自放入 `.user_skills/<name>/`（含 SKILL.md 与 CLI 源码），并在 `~/.local/bin/` 放 `egindex` / `egspec` 可执行入口（或符号链接）；egabout 作为普通候选 skill 放入 `.user_skills/egabout/`（其 CLI 仅在勾选后使用）。
 2. 首次执行 `egindex init` 自动创建 `~/.egdev/`（`config.json`、`skills-index.json`），`egspec register` 自动创建 `projects.json`。
 3. 环境要求：Agent 具备文件读写、命令执行能力，以及 `interaction_ask` 交互弹窗能力。
 
@@ -45,11 +45,11 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 
 ```
 .
-├── SKILL.md                  # egdev skill 本体（V3.4.0，纯调度）
+├── SKILL.md                  # egdev skill 本体（V3.4.1，纯调度）
 ├── README.md                 # 本说明
 ├── docs/
-│   ├── egdev-开发文档.md      # V3.4.0 架构、调度流程、数据所有权与版本历史
-│   └── egdev-修复文档.md      # 复盘问题与修复记录（R1–R16 + 审查 + V3.0.0 拆分 + V3.1.0 选型开放 + V3.2.0 开发文档 + V3.2.1 触发扩展 + V3.3.0 必问弹窗 + V3.3.1 审查修补 + V3.4.0 继承 skill 上弹窗）
+│   ├── egdev-开发文档.md      # V3.4.1 架构、调度流程、数据所有权与版本历史
+│   └── egdev-修复文档.md      # 复盘问题与修复记录（R1–R16 + 审查 + V3.0.0 拆分 + V3.1.0 选型开放 + V3.2.0 开发文档 + V3.2.1 触发扩展 + V3.3.0 必问弹窗 + V3.3.1 审查修补 + V3.4.0 继承 skill 上弹窗 + V3.4.1 子项目边界）
 └── .gitignore
 ```
 
@@ -64,12 +64,13 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 
 ## 文档
 
-- [docs/egdev-开发文档.md](docs/egdev-开发文档.md)：V3.4.0 定位与拆分动机、数据所有权、8 步调度与失败去向、ASK / 红线、三个子 CLI 契约摘要、`AGENTS.md` 模板、版本历史与验证记录。
-- [docs/egdev-修复文档.md](docs/egdev-修复文档.md)：V1.1.1 → V3.4.0 的逐条修复记录（R1–R16、V2.0.1 / V2.1.1 EGS 审查修补、V3.0.0 拆分重构 M1–M8、V3.1.0 选型开放 N1–N6、V3.2.0 立开发文档 P1–P4、V3.2.1 触发词扩展 Q1、V3.3.0 必问弹窗 T1–T3、V3.3.1 EGS 审查修补 U1–U3、V3.4.0 继承 skill 上弹窗 W1–W4）。
+- [docs/egdev-开发文档.md](docs/egdev-开发文档.md)：V3.4.1 定位与拆分动机、数据所有权、8 步调度与失败去向、ASK / 红线、三个子 CLI 契约摘要、`AGENTS.md` 模板、版本历史与验证记录。
+- [docs/egdev-修复文档.md](docs/egdev-修复文档.md)：V1.1.1 → V3.4.1 的逐条修复记录（R1–R16、V2.0.1 / V2.1.1 EGS 审查修补、V3.0.0 拆分重构 M1–M8、V3.1.0 选型开放 N1–N6、V3.2.0 立开发文档 P1–P4、V3.2.1 触发词扩展 Q1、V3.3.0 必问弹窗 T1–T3、V3.3.1 EGS 审查修补 U1–U3、V3.4.0 继承 skill 上弹窗 W1–W4、V3.4.1 子项目边界 X1）。
 
 ## 版本
 
-- **V3.4.0**（当前，2026-12-28）：继承已启用 skill 也上弹窗——第 3 步候选必须包含继承自 `F` 的已启用 skill（标「已启用」）与增量候选；第 4 步弹窗列出全部候选（已启用继承 + 增量），由用户勾选确认最终 `C`（继承项取消勾选则本轮不执行）；`ASK`/description 去掉「已启用不重复问/列」；仍每次必调 `interaction_ask`。
+- **V3.4.1**（当前，2026-12-28）：明确子项目边界——egdev 固定对接的子项目只有 egindex（`I`）与 egspec（`S`）两个；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是从索引选进 `C` 的候选执行 skill，不是子项目；description / 职责段 / 键节同步。
+- V3.4.0：继承已启用 skill 也上弹窗——第 3 步候选必须包含继承自 `F` 的已启用 skill（标「已启用」）与增量候选；第 4 步弹窗列出全部候选（已启用继承 + 增量），由用户勾选确认最终 `C`（继承项取消勾选则本轮不执行）；`ASK`/description 去掉「已启用不重复问/列」；仍每次必调 `interaction_ask`。
 - V3.3.1：EGS 审查修补——第 4 步补「重新选型」回第 3 步、选「取消」停并如实报的去向；`ASK` 补「全部无候选仍按第 4 步出确认题」；汇报用词改「未采用项」；「每次执行必调 interaction_ask」要求不变。
 - V3.3.0：每次执行必调 `interaction_ask`——第 3 步删「无值得问候选 → 跳过第 4 步」；第 4 步改为每次必做：无论新项目 / 有 `F` 继承 / 有无增量候选，都必须调用 `interaction_ask` 弹窗确认本轮参与 skill（无增量候选也出「按当前 `C` 执行」「重新选型」「取消」等确认题），不允许只正文问或省略；description 加「每次执行都必须 interaction_ask 弹窗确认」；红线补「每次执行必调 interaction_ask，跳过或只正文问即违规」。
 - V3.2.1：触发词扩展——开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做等开发 / 修改类口语请求均可触发；边界明确不用于 skill 本身的创建 / 改造 / 审查（走 egs），与 egs 触发词无重叠。

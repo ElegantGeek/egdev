@@ -1,10 +1,10 @@
-# egdev V3.4.0 开发文档（纯调度 + 三 skill 拆分）
+# egdev V3.4.1 开发文档（纯调度 + 两子项目）
 
-- 版本：V3.4.0（纯调度；每次执行必调 interaction_ask 且已启用继承 skill 一并列出确认；选型后先立开发文档并按多任务并行编排）
-- 日期：2026-12-28（V3.4.0 继承 skill 上弹窗确认）
+- 版本：V3.4.1（纯调度；固定子项目只有 egindex / egspec 两个；每次执行必调 interaction_ask 且已启用继承 skill 一并列出确认；选型后先立开发文档并按多任务并行编排）
+- 日期：2026-12-28（V3.4.1 子项目边界明确）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`（`config.json` + `skills-index.json` 归 egindex；`projects.json` 归 egspec）
-- 配套 skill：`egindex` V1.1.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）、`egabout` V1.0.1（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
+- 固定对接子项目（仅两个）：`egindex` V1.2.0（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）；其余 skill（egui / eglc / egm / egk / egr / egabout 等）只是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目（各自开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
 - 总设计文档：`egdev-V3-拆分开发文档.md`
 - 复盘来源：「MiHomeMcp v1.6.1 复盘」、「米家桥 v5.2.0 复盘」（V2 时代）
 
@@ -14,12 +14,12 @@
 
 ### 1.1 V3 定位
 
-egdev 是**通用项目开发调度**（不限平台）：只决定先后、派活给谁、失败去哪，不写、不抄、不改子 skill 的内容与步骤。项目开发规范链路的实际能力由三个独立 skill 提供：
+egdev 是**通用项目开发调度**（不限平台）：只决定先后、派活给谁、失败去哪，不写、不抄、不改子 skill 的内容与步骤。**egdev 固定对接的子项目只有两个：egindex（`I`）与 egspec（`S`）**；`C` 内其他 skill 是候选执行 skill，不是子项目。项目开发规范链路的实际能力：
 
 | skill | 版本 | 职责（DUTY） | 数据 / 产物 | CLI |
 |---|---|---|---|---|
-| `egdev` | V3.4.0 | 调度：刷索引 → 继承检查 → 选型（每次必做）→ 询问 → 立开发文档 → 执行 → 落规范 → 汇报 | 只写调度产物 `D`（项目开发文档） | 无（调子 CLI + 读子 SKILL.md） |
-| `egindex` | V1.1.1 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
+| `egdev` | V3.4.1 | 调度：刷索引 → 继承检查 → 选型（每次必做）→ 询问 → 立开发文档 → 执行 → 落规范 → 汇报 | 只写调度产物 `D`（项目开发文档） | 无（调子 CLI + 读子 SKILL.md） |
+| `egindex` | V1.2.0 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
 | `egspec` | V1.1.0 | 项目开发规范文件 `AGENTS.md` 与 `~/.egdev/projects.json`：继承检查 / 落规范 / 登记 / 校验 | `~/.egdev/projects.json`、项目 `AGENTS.md` | `egspec show/register/validate` |
 | `egabout` | V1.0.1 | 关于页引用清单：扫依赖 / 核对缺项 / 列引用清单 / 补写关于页（可单独用于老项目；在 egdev 中只是索引普通候选，勾选才执行） | 只读 `AGENTS.md` + 项目文件 | `egabout scan/check/list` |
 
@@ -33,7 +33,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 ### 1.3 触发边界（description 声明）
 
 - `egdev`：仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用。触发词覆盖开发 / 修改类请求：开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做，以及开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。边界：不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只刷索引（走 egindex）、只读写 `AGENTS.md` / 登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。
-- 三个子 skill 各自有 description 与触发词（见各自 SKILL.md 与开发文档），互不越界；与 `egs` 触发词（skill / 技能 / EGS / 审 skill / 改 skill 等）零重叠：skill 本身的创建 / 改造 / 审查走 egs，不进 egdev。
+- 子项目边界（V3.4.1 明确）：egdev 固定对接的子项目只有 egindex 与 egspec 两个；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目。各 skill 有各自 description 与触发词（见各自 SKILL.md 与开发文档），互不越界；与 `egs` 触发词（skill / 技能 / EGS / 审 skill / 改 skill 等）零重叠：skill 本身的创建 / 改造 / 审查走 egs，不进 egdev。
 
 ---
 
@@ -103,7 +103,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 ---
 
-## 6. 三个子 skill 的 CLI 契约摘要
+## 6. 固定子项目与候选的 CLI 契约摘要（egindex / egspec 为子项目；egabout 仅候选）
 
 完整契约见 `egdev-V3-拆分开发文档.md` §3 与各子 skill 开发文档。
 
@@ -187,6 +187,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | V3.3.0 | 2026-12-28 | **每次必调 interaction_ask（minor）**：① 第 3 步出口删「无值得问的新候选 → 跳过第 4 步直接第 5 步」；② 第 4 步改为「询问（每次必做，不得跳过）」——无论新项目 / 有 `F` 继承 / 有无增量候选都必须调 `interaction_ask` 弹窗确认本轮参与 skill，有增量候选按领域分组多选，无增量候选也出「按当前 `C` 执行 / 重新选型 / 取消」等 2–4 个实际选项确认题；不允许只正文问或省略；③ description 加「每次执行都必须 interaction_ask 弹窗确认」；④ 红线补「每次执行必调 interaction_ask，跳过或只正文问即违规」；ASK 节「不重复列候选（仍须弹窗确认）」「未回复不跳过弹窗继续」 |
 | V3.3.1 | 2026-12-28 | **EGS 审查修补（patch）**：① 第 4 步补确认题选项去向（选「重新选型」→ 回第 3 步，选「取消」→ 停并如实报），消除死端；② `ASK` 补「全部无候选仍按第 4 步出确认题」，避免「无候选的领域删去」被误解为可不出弹窗；③ 第 8 步汇报用词「未勾选 / 跳过项」改为「未勾选 / 未采用项」 |
 | V3.4.0 | 2026-12-28 | **继承已启用 skill 也上弹窗（minor）**：① 第 3 步删「已在 `C` 的已启用 skill 不重复列」，候选必须包含继承自 `F` 的已启用 skill（标「已启用」）与增量候选；② 第 4 步弹窗列出全部候选（已启用继承 + 增量），由用户勾选确认最终 `C`（继承项被取消勾选则本轮不执行该项）；无增量候选时把已启用清单列出确认；仍每次必调 `interaction_ask`；③ `ASK` 改为「已启用继承 skill 也要列出让用户确认（不隐藏、不只列增量）」；④ description 去掉「已启用不重复问」，改「每次执行都必须 interaction_ask 弹窗确认本轮参与的 skill（含已启用的继承 skill 一并列出确认）」；⑤ 键 `F` 独立定义，`C` 定义改为弹窗勾选确认的最终集合 |
+| V3.4.1 | 2026-12-28 | **子项目边界明确（patch）**：egdev 固定对接的子项目只有 egindex（`I`）与 egspec（`S`）两个；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是从索引选进 `C` 的候选执行 skill，不是子项目；写入 description、职责段与键节 |
 
 ---
 
@@ -263,3 +264,10 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 - `egs-lint` 0.4.4（spec EGS 4.1.3）：PASS（H1–H7；description 615 字；8 步均含出口；8017 B；sha256 `4c9f2706ccf1`）。
 - 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过；键 `F` 独立定义无悬空；继承已启用 skill 在 description / 第 2–4 步 / ASK 一致上弹窗确认。
+
+---
+
+## 17. V3.4.1 审查与验证（2026-12-28）
+
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：PASS（H1–H7；description 677 字；8 步均含出口；8405 B；sha256 `327b1eea7a04`）。
+- 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过；description、职责段、键节三处一致声明固定子项目仅 egindex / egspec 两个。

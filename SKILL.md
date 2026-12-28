@@ -1,8 +1,8 @@
 ---
 name: egdev
-description: "V3.4.0 · 通用项目开发调度（不限平台，纯调度不抄子 skill）：接开发 / 修改项目类请求时依次派活——egindex 刷全局索引 → egspec 继承检查（继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选；每次执行都必须 interaction_ask 弹窗确认本轮参与的 skill（含已启用的继承 skill 一并列出确认））→ 选型后先立开发文档（多任务并行编排）再执行选中 skill（偏差审计、可并行子代理、集成校验）→ egspec 落规范与登记 → 汇报。候选不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目是否走 egr 发布流程），不写死清单。触发词：开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做、开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只刷索引（走 egindex）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
+description: "V3.4.1 · 通用项目开发调度（不限平台，纯调度不抄子 skill；固定对接子项目只有 egindex 与 egspec 两个，`C` 内其他 skill 只是索引选出的候选执行 skill）：接开发 / 修改项目类请求时依次派活——egindex 刷全局索引 → egspec 继承检查（继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选；每次执行都必须 interaction_ask 弹窗确认本轮参与的 skill（含已启用的继承 skill 一并列出确认））→ 选型后先立开发文档（多任务并行编排）再执行选中 skill（偏差审计、可并行子代理、集成校验）→ egspec 落规范与登记 → 汇报。候选不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目是否走 egr 发布流程），不写死清单。触发词：开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做、开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只刷索引（走 egindex）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
 metadata:
-  version: "3.4.0"
+  version: "3.4.1"
   category: "workflow"
   tags: "egdev, devspec, workflow, project, scaffold, skill-selection, index, audit"
   owner: "ElegantGeek"
@@ -10,7 +10,7 @@ metadata:
 
 # egdev — 项目开发调度
 
-只调度不干活：不写、不抄、不改子 skill 的内容与步骤；只决定先后、派给谁、失败去哪（唯一自写产物是 `D`）。具体能力由 `I` / `S` 与 `C` 内 skill 提供（`egabout` 等其余 skill 只是索引里的普通候选）。
+只调度不干活：不写、不抄、不改子 skill 的内容与步骤；只决定先后、派给谁、失败去哪（唯一自写产物是 `D`）。**固定对接的子项目只有两个：egindex（`I`）与 egspec（`S`）**；`C` 内其他 skill（egui、eglc、egm、egk、egr、egabout 等）是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目。
 
 ## 键
 
@@ -20,6 +20,7 @@ metadata:
 - `C` = 本轮最终执行的 skill 全集：interaction_ask 弹窗勾选确认的 skill（含标「已启用」的继承 skill；继承项被取消勾选则本轮不执行）
 - `D` = 项目开发文档（默认项目根 `开发文档.md`；已有 `docs/` 目录或用户指定则按其惯例）
 - `ASK` = interaction_ask 的硬限制（见下节）
+- 子项目边界：egdev 固定对接的子项目只有 `I`（egindex）与 `S`（egspec）两个；`C` 内其他 skill 是候选执行 skill，不是子项目
 
 ## 流程
 
