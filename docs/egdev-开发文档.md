@@ -1,10 +1,10 @@
-# egdev V3.0.0 开发文档（纯调度 + 三 skill 拆分）
+# egdev V3.1.0 开发文档（纯调度 + 三 skill 拆分）
 
-- 版本：V3.0.0（拆分重构：egdev 降为纯调度；索引 / 规范文件 / 关于页拆给 egindex、egspec、egabout 三个独立 skill）
-- 日期：2026-12-28
+- 版本：V3.1.0（纯调度；egabout 降为普通候选，选型每次必做）
+- 日期：2026-12-28（V3.1.0 选型开放）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`（`config.json` + `skills-index.json` 归 egindex；`projects.json` 归 egspec）
-- 配套 skill：`egindex` V1.0.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）、`egabout` V1.0.0（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
+- 配套 skill：`egindex` V1.1.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）、`egabout` V1.0.1（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
 - 总设计文档：`egdev-V3-拆分开发文档.md`
 - 复盘来源：「MiHomeMcp v1.6.1 复盘」、「米家桥 v5.2.0 复盘」（V2 时代）
 
@@ -18,21 +18,21 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 | skill | 版本 | 职责（DUTY） | 数据 / 产物 | CLI |
 |---|---|---|---|---|
-| `egdev` | V3.0.0 | 调度：刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报 | 无自有数据 | 无（调子 CLI + 读子 SKILL.md） |
-| `egindex` | V1.0.1 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
+| `egdev` | V3.1.0 | 调度：刷索引 → 继承检查 → 选型（每次必做）→ 询问 → 执行 → 落规范 → 汇报 | 无自有数据 | 无（调子 CLI + 读子 SKILL.md） |
+| `egindex` | V1.1.1 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
 | `egspec` | V1.1.0 | 项目开发规范文件 `AGENTS.md` 与 `~/.egdev/projects.json`：继承检查 / 落规范 / 登记 / 校验 | `~/.egdev/projects.json`、项目 `AGENTS.md` | `egspec show/register/validate` |
-| `egabout` | V1.0.0 | 关于页引用清单：扫依赖 / 核对缺项 / 列引用清单 / 补写关于页（可单独用于老项目） | 只读 `AGENTS.md` + 项目文件 | `egabout scan/check/list` |
+| `egabout` | V1.0.1 | 关于页引用清单：扫依赖 / 核对缺项 / 列引用清单 / 补写关于页（可单独用于老项目；在 egdev 中只是索引普通候选，勾选才执行） | 只读 `AGENTS.md` + 项目文件 | `egabout scan/check/list` |
 
 ### 1.2 拆分动机
 
 1. **单点职责**：V2 的 egdev 同时做索引协议、规范模板、关于页核对与调度，正文膨胀且改一处牵全身；拆后每个 skill 的 description 唯一锚定自己的职责。
-2. **独立复用**：刷新索引、补写 / 校验 `AGENTS.md`、核对关于页在非新项目场景也能单独触发（如老项目补关于页走 egabout，不动 egdev 整链）。
+2. **独立复用**：刷新索引、补写 / 校验 `AGENTS.md`、核对关于页在非新项目场景也能单独触发（如老项目补关于页走 egabout，不动 egdev 整链）；在 egdev 整链中 egabout 只是索引普通候选，不写死为收尾步骤。
 3. **PROG 程序化**：索引刷新 / hash 比对、`projects.json` 读写、依赖与关于页扫描都是可机械化的判据 → 做成零依赖 CLI（egindex / egspec / egabout），SKILL.md 只写何时调、怎么解读、失败怎么办。
 4. **调度即 eglink 模式**：egdev V3 与 eglink 同构——只派活、定先后、报失败去向，不内联子 skill 的做法。
 
 ### 1.3 触发边界（description 声明）
 
-- `egdev`：仅当要开发 / 开新项目或首次建立项目开发规范时使用；不用于只刷索引（走 egindex）、只读写 `AGENTS.md` / 登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。
+- `egdev`：仅当要开发 / 开新项目或首次建立项目开发规范时使用；不用于只刷索引（走 egindex）、只读写 `AGENTS.md` / 登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。description 表述为「继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选并 interaction_ask 问（已启用不重复问）」。
 - 三个子 skill 各自有 description 与触发词（见各自 SKILL.md 与开发文档），互不越界。
 
 ---
@@ -56,15 +56,16 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 1. **刷索引**：调 `egindex refresh`（`~/.egdev/` 缺失先 `egindex init`），看一行摘要。命令缺失 / 失败 → 如实报并停（旧索引可用时问用户是否沿用旧索引继续）。出口：索引最新 → 第 2 步。
 2. **继承检查**：调 `egspec show --project <项目目录>`，按 `agents_md` / `registered` 三态：
-   - `agents_md: exists` → 读 `F`，已启用 skill 并入 `C`；有 `F` 未覆盖的新领域 → 第 3 步补选，否则 → 第 4 步（不重复问已记录项）。
-   - `registered: yes` 且 `agents_md: missing` → 按 egspec 补写流程落 `F`，skill 并入 `C` → 第 4 步。
-   - 两者皆无 → 第 3 步。
+   - `agents_md: exists` → 读 `F`，已启用 skill 预填进 `C`，**仍进第 3 步选型**（不再「有新领域才补选 / 不重复问已记录项」截断）。
+   - `registered: yes` 且 `agents_md: missing` → 按 egspec 补写流程落 `F`，skill 并入 `C`，仍进第 3 步选型。
+   - 两者皆无 → 仍进第 3 步选型。
    - egspec 失败 → 如实报，退化为直接读项目根 `AGENTS.md` 判断并在汇报注明，再按三态走。
-3. **选型**：先 `egindex brief` 速览，需要再 `egindex query "<需求>"` 粗筛或读索引；由 agent 自行判断推荐哪些 skill——结合项目类型、阶段与需求，不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程）；按领域分组，每组 2–4 个按相关度排序；不写死清单、不限 SDK，也不按领域关键词机械映射。`interaction_ask` 按领域多选（multi_select）问「哪些 skill 参与本次开发」，守 `ASK`；勾选项并入 `C`。无相关候选 → 跳过询问直接进第 4 步并在 `F` 注明。
-4. **执行**：读 `C` 内每个 skill 最新 `SKILL.md` → 偏差审计（符合 / 偏差 / 缺失）→ 按偏差修；`C` 外 skill 不读不引入依赖；多 skill / 可拆模块且 `config.json` `parallel_subagents=true` 时按 skill / 模块开子代理并行（每个只执行自己负责的 skill），主代理汇总并集成校验；有依赖、共享文件冲突或需顺序接入的步骤串行；核对元数据同步与实际构建验证；未实测项记「待验证 / 遗留」。
-5. **落规范**：按 egspec 流程写 / 增量更新 `F`，`egspec register --project <目录> --skills <C>`，`egspec validate --project <目录>`；FAIL 按缺块补齐重验，仍 FAIL 如实报并仍进第 6 步。出口：`validate: PASS (6/6)` 且已登记 → 第 6 步。
-6. **关于页**：按 egabout 流程 `egabout check <目录>`；有 `missing_in_refs` / `missing_in_about` 就核对并补写引用清单与关于页 / 致谢块后复跑；仍 FAIL 或无关页来源 → 记待验证交汇报。
-7. **汇报**：报 `F` 绝对路径、`C` 与各自负责面、偏差审计结论与修复、未勾选 / 跳过项、待验证 / 遗留、关于页核对结果。
+   - 出口：`C` 的继承部分已定，三态都汇入第 3 步。
+3. **选型（每次必做）**：先 `egindex brief` 速览，需要再 `egindex query "<需求>"` 粗筛或读索引；通读索引并结合需求与项目现状（有没有 UI / 日志 / MCP / 保活 / 发布等，`F` 未覆盖的、索引里新出现的如 `egabout` 等）自行判断推荐「增量候选」——不按需求字面关键词机械匹配、不写死清单、不限 SDK；已在 `C` 的已启用 skill 不重复列；按领域分组，每组 2–4 个按相关度排序。出口：有值得问的新候选 → 第 4 步；agent 判断无值得问的候选 → 跳过第 4 步直接第 5 步执行，并在 `F` 注明。
+4. **询问**：`interaction_ask` 按领域多选（`multi_select`）问「哪些 skill 参与本次开发」，守 `ASK`；勾选项并入 `C`。出口：`C` 已确定 → 第 5 步。
+5. **执行**：读 `C` 内每个 skill 最新 `SKILL.md` → 偏差审计（符合 / 偏差 / 缺失）→ 按偏差修；`C` 外 skill 不读不引入依赖；多 skill / 可拆模块且 `config.json` `parallel_subagents=true` 时按 skill / 模块开子代理并行（每个只执行自己负责的 skill），主代理汇总并集成校验；有依赖、共享文件冲突或需顺序接入的步骤串行；核对元数据同步与实际构建验证；未实测项记「待验证 / 遗留」。出口：按选型完成开发并通过集成校验 → 第 6 步；子任务失败如实记并报，不伪造结果 → 第 6 步。
+6. **落规范**：按 egspec 流程写 / 增量更新 `F`，`egspec register --project <目录> --skills <C>`，`egspec validate --project <目录>`；FAIL 按缺块补齐重验，仍 FAIL 如实报并仍进第 7 步。出口：`validate: PASS (6/6)` 且已登记 → 第 7 步。
+7. **汇报**：报 `F` 绝对路径、`C` 与各自负责面、偏差审计结论与修复、未勾选 / 跳过项、待验证 / 遗留；选了 egabout 才报其关于页核对结果。出口：完成。
 
 ### 3.1 失败去向总表
 
@@ -74,26 +75,26 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | `egspec show` 失败 | 如实报 → 退化人工读 `AGENTS.md` 判断，汇报注明 → 按三态继续 |
 | 用户未回复 `interaction_ask` | 不改 `F`、不替其选型 |
 | `C` 内某 skill 执行失败 / 偏差无法修 | 如实记入「待验证 / 遗留」→ 仍进落规范与汇报，不伪造结果 |
-| `egspec validate` FAIL | 按报缺块补齐重验；仍 FAIL 如实报 → 仍进关于页与汇报 |
-| `egabout check` FAIL | 核对补写后复跑；仍 FAIL / 无关于页来源 → 写明待验证 → 汇报 |
+| `egspec validate` FAIL | 按报缺块补齐重验；仍 FAIL 如实报 → 仍进汇报 |
+| egabout（勾选时才在 `C`）核对 FAIL | 按其流程核对补写后复跑；仍 FAIL / 无关于页来源 → 写明待验证 → 汇报 |
 | 子 skill 或 CLI 未装 | 报缺并停，不手写内联替代 |
 
 ---
 
 ## 4. 键与 `ASK`
 
-- 键：`I` = egindex、`S` = egspec、`A` = egabout、`C` = 本次执行 skill 全集（继承 + 勾选）、`ASK` = interaction_ask 硬限制。
+- 键：`I` = egindex、`S` = egspec、`C` = 本次执行 skill 全集（`F` 继承预填 + 勾选）、`ASK` = interaction_ask 硬限制。（V3.1.0 删除键 `A`：egabout 不再固定派活，只是索引普通候选。）
 - `ASK`（保留 V2 原通用硬限制，不新增必问清单）：
   - 1–4 题；每题 2–4 个实际选项（具体 skill 名 + 简短负责面），不得是操作类选项，不用「其他，请填写」变相自由输入。
   - 领域题超 4 题 → 合并相邻领域或只问最关键的 4 个；某领域仅 1 个候选 → 并入相邻领域或设「采用 <name>」「不采用」两选项，不默认启用；无候选领域删去。
-  - 已由 `F` 继承的领域不再问；用户未回复不改 `F`、不替其选型。
+  - 已在 `C` 的已启用 skill 不重复问；每次仍由 agent 看索引判断有没有值得问的新候选；用户未回复不改 `F`、不替其选型。
 
 ---
 
 ## 5. 红线
 
 1. 点名 / 选中 egdev 即按本流程调度，不只解释；开发请求先选型后动代码。
-2. 只调度不内联替代子 skill：索引 / 规范 / 关于页各自派 `I` / `S` / `A`；子 skill 或 CLI 未装 → 报缺并停，不手写替代。
+2. 只调度不内联替代子 skill：索引 / 规范各自派 `I` / `S`；子 skill 或 CLI 未装 → 报缺并停，不手写替代。
 3. 候选来自当前索引、不写死清单；不替用户猜选，`C` 外 skill 不读不引入依赖；`ASK` 是硬约束，未回复不落 `F`。
 4. 不伪造验证：未实测 / 未构建标「待验证」，结论以实际命令输出为准。
 5. 数据只写 `~/.egdev/` 与 `F`；`F` 已存在先读后增量改，不覆盖既有规则。
@@ -155,7 +156,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | 约定 | 版本口径（最新版）、构建验证命令与环境（Gradle 版本、`JAVA_HOME`、`ANDROID_HOME`、`--no-daemon` 等）、目录禁区 / 用户约束、基线（git 提交或无 git 时文件清单） |
 | 偏差审计 | 各 skill 符合 / 偏差 / 缺失与修复结果 |
 | 待验证 / 遗留 | 未实测项（真机 UI、连通性等）与未处理缺口 |
-| 引用清单（关于页展示） | 本项目引用过的全部项目与组件：EG 系列 + 第三方开源组件 / SDK；每项「名称 + 一句说明」；收尾由 egabout 核对关于页 / 致谢区块已完整展示，缺则补写 |
+| 引用清单（关于页展示） | 本项目引用过的全部项目与组件：EG 系列 + 第三方开源组件 / SDK；每项「名称 + 一句说明」；选了 egabout 时按其流程核对关于页 / 致谢区块已完整展示，缺则补写 |
 
 ---
 
@@ -178,6 +179,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | V2.1.0 | 2026-12-27 | 强化候选自主性：第 3 步改为 agent 通读 `skills-index`（`name / summary / domains` 仅作参考），结合项目类型、阶段与需求自行判断候选，不局限于需求字面关键词、主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程），不写死清单；description 同步 |
 | V2.1.1 | 2026-12-27 | EGS 4.0.0 审查修补：第 6 步压缩为「按下方模板写 / 增量更新 `F`，并登记 `E/projects.json`」；红线 2 去掉重复的 skill 根列举、「实时匹配」改为「当前索引」；第 3 步删去领域→skill 映射示例，明确不按领域关键词机械映射 |
 | V3.0.0 | 2026-12-28 | **拆分重构（major）**：egdev 降为纯调度（仿 eglink：只定先后 / 派活 / 失败去向，不抄子 skill 内容）；索引拆到 egindex V1.0.0（`~/.egdev/config.json` + `skills-index.json`，CLI init/refresh/query/brief/stat）；规范文件与登记拆到 egspec V1.0.0（`AGENTS.md` + `projects.json`，CLI show/register/validate）；关于页引用清单拆到 egabout V1.0.0（CLI scan/check/list）；流程改为 7 步纯调度（刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报），保留 ASK 硬限制与 V2 红线；`~/.egdev/` 数据兼容不迁移 |
+| V3.1.0 | 2026-12-28 | **选型开放（minor）**：① 继承检查三态（有 `F` / 仅登记 / 皆无）都汇入第 3 步选型，删「有新领域才补选」「不重复问已记录项」截断；② 第 3 步选型每次必做：通读索引并结合需求与项目现状（UI / 日志 / MCP / 保活 / 发布等，`F` 未覆盖的、索引新出现的如 egabout）自主判断「增量候选」，已启用不重复列；③ egabout 从写死的第 6 步移出，降为索引普通候选（删键 `A`，红线去关于页固定派活，汇报仅当选了才提）；④ 选型与询问拆为第 3 / 第 4 步：agent 判断无值得问的新候选 → 跳过第 4 步直接第 5 步执行并在 `F` 注明；⑤ `ASK` 改为「已在 `C` 的已启用 skill 不重复问；每次仍由 agent 看索引判断有无值得问的新候选」；⑥ description 去掉「有新领域才补选」「egabout 核对关于页引用清单」固定表述 |
 
 ---
 
@@ -188,7 +190,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | skill | 版本 | 结果 | description 字数 | 备注 |
 |---|---|---|---|---|
 | `egdev` | V3.0.0 | **PASS**（H1–H7） | 472 | 7 步均含出口；正文 30 非空行；sha256 `05ed660f1a23` |
-| `egindex` | V1.0.1 | **PASS**（H1–H7） | 428 | 单正文 + PROG 1 项 `egindex.py`；正文 26 行；sha256 `84f1626fcf50` |
+| `egindex` | V1.1.1 | **PASS**（H1–H7） | 428 | 单正文 + PROG 1 项 `egindex.py`；正文 26 行；sha256 `84f1626fcf50` |
 | `egspec` | V1.1.0 | **PASS**（H1–H7） | 343 | 单正文 + PROG 1 项 `egspec.py`；正文 19 行；sha256 `bce54b1331d9` |
 | `egabout` | V1.0.0 | **PASS**（H1–H7） | 437 | 单正文 + PROG 1 项 `egabout.py`；正文 21 行 |
 
@@ -210,3 +212,11 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 - 本地 egdev 仓库（`docs/` 与 `SKILL.md`、`README.md`）：`SKILL.md`（V3.0.0）、`README.md`、`docs/egdev-开发文档.md`、`docs/egdev-修复文档.md` 已同步；commit 并推送到 `ElegantGeek/egdev` main（commit hash 见交付汇报）。
 - `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.0.1，2026-12-28 EGS 审查修补）；`egspec` 已建独立仓库 `ElegantGeek/egspec`（`SKILL.md` + `egspec.py` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
+
+---
+
+## 11. V3.1.0 审查与验证（2026-12-28）
+
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：PASS（H1–H7；description 454 字；7 步均含出口；正文 29 非空行；5969 B；sha256 `fa107005a7ab`）。
+- 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过，未发现需再修补项；`egabout` 已从固定步骤与键 `A` 移除，description 与正文一致（egabout 仅为索引普通候选）。
+- `~/.egdev` 索引：`egindex refresh` 后 egdev 条目 3.0.0 → 3.1.0（hash 同步），见交付汇报。
