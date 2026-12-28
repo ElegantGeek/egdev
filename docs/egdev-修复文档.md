@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V4.0.0）
+# egdev 修复文档（V1.1.1 → V5.0.0）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V4.0.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目）
+- 当前版本：V5.0.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -388,3 +388,20 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）egdev V4.0.0 PASS（description 795 字，sha256 `e419dd75e4b9`）、egspec V1.1.2 PASS（description 349 字，sha256 `a3b0e17c3a20`）；完整 EGS 审查通过；`egspec show` / `validate` 回归不变；`~/.egdev/projects.json` 未改动。
 - 状态：已落地（V4.0.0 / egspec V1.1.2）。
+
+---
+
+## 15. V5.0.0 大改回纯调度 + 固定下辖清单（major）
+
+> 触发：用户确认（2026-12-29）——egdev 变回「像 eglink 一样的纯调度 + 固定下辖管理 skill 清单」；并补充纠正：**egspec 是固定项，不用勾选、每次默认执行，不放进 interaction_ask 选项**。
+
+| # | V4.0.0 现状 | V5.0.0 处理 | 落点 |
+|---|---|---|---|
+| AA1 | 候选来源为环境 skill 清单、由 agent 自判候选；流程 8 步 | 改为固定下辖清单 8 个 = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec；不再自判候选；流程 5 步（继承检查 → 询问 → 执行 → 固定落规范 → 汇报）；删 `F` / `D` / 偏差审计等上一版残留 | SKILL.md description / 键 / 流程 / 红线 |
+| AA2 | 询问弹窗列全部候选 | 每次必调 `interaction_ask`：弹窗只列**7 个可勾选 skill**（旧项目已启用的标「已启用」），用户多选得 `C`；选项 >4 分多轮全部列完；egspec 固定项不列；不能跳过 / 只正文问；未回复不继续不改 `AGENTS.md` | 流程 2、ASK、description、红线 |
+| AA3 | 无程序化 CLI | 新增 `egdev.py`（零依赖 python3；`~/.local/bin/egdev` 符号链接）：`egdev list`（列 8 个：名称 / 版本 / 负责面 / 是否已安装 / CLI 是否可用，固定项 egspec 单列标 fixed）、`egdev list --json`、`egdev check`（缺了报缺 exit 1） | `egdev.py`、键 `CLI`、流程 1/2 |
+| AA4 | 执行条件含 config 开关等 | 执行：对 `C` 内每个 skill 读环境最新 `SKILL.md` 按其自身流程 / CLI 走（多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验）；落规范固定走 egspec（落 `AGENTS.md` / register / validate）；始终用环境最新版不写死版本号 | 流程 3–4、红线 |
+| AA5 | 红线沿用 V4 版 | 重写 5 条：只调度不内联替代 / 每次必调 interaction_ask / 下辖清单固定这 8 个（eglink 子 skill 不列）/ 最新版 / 不写业务代码且 egdev 自身不写项目数据 | 红线 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 821 字，H4 程序化配套 1 项 `egdev.py`，5 步均含出口，6063 B，sha256 `4671fb3b8d98`）；完整 EGS 审查通过；`egdev list` / `list --json` / `check` 实测通过（`OK (7 selectable + 1 fixed)` exit 0）。
+- 状态：已落地（V5.0.0）。

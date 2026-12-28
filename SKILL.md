@@ -1,51 +1,42 @@
 ---
 name: egdev
-description: "V4.0.0 · 通用项目开发调度（不限平台，纯调度不抄子 skill；固定对接子项目只有 egspec 一个；其余 skill 如 egui、eglc、egm、egk、egr、egabout 等是从当前环境可用 skill 清单选进 `C` 的候选执行 skill）：接开发 / 修改项目类请求时依次派活——egspec 继承检查（继承的已启用 skill 预填，仍由 agent 从当前环境可用 skill 清单（系统披露的 skill 列表 + 必要时读环境 skill 根 SKILL.md 的 frontmatter）结合项目现状自主判断新增候选；每次执行都必须 interaction_ask 弹窗确认本轮参与的 skill（含已启用的继承 skill 一并列出确认））→ 读候选 skill 并偏差审计 → 先立开发文档（多任务并行编排）再执行选中 skill（可并行子代理、集成校验）→ egspec 落规范与登记 → 汇报。候选不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目是否走 egr 发布流程），不写死清单。触发词：开发项目、开发功能、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构项目、优化代码、迭代项目、升级改造、维护项目、继续做项目、接着做项目、开发规范、开发规格、egdev、开新项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型，以及任何项目 / 功能 / 代码的开发、修改、维护请求。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
+description: "V5.0.0 · 通用项目开发调度（不限平台，纯调度：只按下辖 skill 清单依次调各自 CLI / 流程，不写业务代码、不抄下辖 skill 内容；固定下辖 8 个 = 7 个可勾选 egui / eglc / egm / egk / egr / egabout / eglink（eglink 自己再派 easytier-mesh / adbd / mmcp / eginstall，egdev 不列）+ 固定项 egspec（每次执行，不参与勾选））：接开发 / 修改项目类请求时——egspec 继承检查（egspec show 拿 AGENTS.md 已启用清单）→ 每次必调 interaction_ask 弹窗只列 7 个可勾选 skill 由用户多选本轮要用的 `C`（旧项目已启用标「已启用」；选项 >4 分多轮全部列完）→ 按 `C` 内各 skill 最新版 SKILL.md 自身流程执行（多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验）→ 固定走 egspec 落规范 / 登记 / validate → 汇报。始终用各 skill 环境最新版，不写死版本号。触发词：开发项目、开发功能、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构项目、优化代码、迭代项目、升级改造、维护项目、继续做项目、接着做项目、开发规范、开发规格、egdev、开新项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型，以及任何项目 / 功能 / 代码的开发、修改、维护请求。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
 metadata:
-  version: "4.0.0"
+  version: "5.0.0"
   category: "workflow"
-  tags: "egdev, devspec, workflow, project, scaffold, skill-selection, audit"
+  tags: "egdev, devspec, workflow, project, scaffold, dispatch"
   owner: "ElegantGeek"
 ---
 
 # egdev — 项目开发调度
 
-只调度不干活：不写、不抄、不改子 skill 的内容与步骤；只决定先后、派给谁、失败去哪（唯一自写产物是 `D`）。**固定对接的子项目只有 egspec（`S`）一个**；`C` 内其他 skill（egui、eglc、egm、egk、egr、egabout 等）是从当前环境可用 skill 清单选进 `C` 的候选执行 skill，不是 egdev 的子项目。
+纯调度：只决定先后、派给谁、如实报；不写业务代码、不抄下辖 skill 的内容与步骤；候选清单固定（不自判）。下辖 8 个 = 7 个可勾选（egui、eglc、egm、egk、egr、egabout、eglink）+ 固定项 egspec（每次执行，不参与勾选；eglink 的 easytier-mesh / adbd / mmcp / eginstall 由 eglink 自己派，egdev 不列）。
 
 ## 键
 
-- `F` = 项目根 `AGENTS.md`（项目开发规范文件）
-- `S` = egspec（读写 `F` + `~/.egdev/projects.json`）
-- `C` = 本轮最终执行的 skill 全集：interaction_ask 弹窗勾选确认的 skill（含标「已启用」的继承 skill；继承项被取消勾选则本轮不执行）
-- `D` = 项目开发文档（默认项目根 `开发文档.md`；已有 `docs/` 目录或用户指定则按其惯例）
+- 下辖清单 = 7 个可勾选：egui（UI 组件 SDK 接入 / 使用）、eglc（日志 SDK 接入 / 使用）、egm（MCP 服务端 SDK 接入 / 配置）、egk（后台保活 SDK 对接）、egr（发布流程 GitHub Release）、egabout（关于页引用清单）、eglink（连接设备 / 装 APK）；固定项：egspec（项目规范 `AGENTS.md` + `~/.egdev/projects.json` 登记，每次执行，不参与勾选）
+- `C` = 本轮 interaction_ask 弹窗勾选确认的可勾选 skill 集合（不含固定项 egspec）
+- `CLI` = `egdev`（`~/.local/bin/egdev` → 同目录 `egdev.py`，零依赖 python3）：`egdev list`（列 8 个下辖 skill 的名称 / 版本 / 负责面 / 是否已安装 / CLI 是否可用，固定项 egspec 单列标 fixed）、`egdev list --json`、`egdev check`（缺任一 skill 或 CLI → 报缺 exit 1，齐全 → exit 0）；退出码 0 成功 / 1 缺失 / 2 用法错误
 - `ASK` = interaction_ask 的硬限制（见下节）
 
 ## 流程
 
-1. **继承检查**：调 `S`：`egspec show --project <项目目录>`，按 `agents_md` / `registered` 三态走：
-   - `agents_md: exists` → 读 `F`，已启用 skill 预填进 `C`（第 3 步列出确认），仍进第 2 步选型。
-   - `registered: yes` 且 `agents_md: missing` → 按 `S` 的补写流程落 `F`，skill 预填进 `C`（第 3 步列出确认），仍进第 2 步选型。
-   - 两者皆无 → 仍进第 2 步选型。
-   `S` 失败 → 如实报，退化为直接读项目根 `AGENTS.md` 判断并在汇报注明，再按上述三态走。出口：`C` 的继承部分已定，三态都汇入第 2 步。
-2. **选型**（每次必做）：候选来源 = **当前环境可用 skill 清单**（系统披露的 skill 列表；必要时读环境 skill 根（如 `.skills` / `.user_skills`）下各 `SKILL.md` 的 frontmatter `name` + `description`）；结合需求与项目现状（有没有 UI / 日志 / MCP / 保活 / 发布等，`F` 未覆盖的、清单里新出现的如 `egabout` 等）自主判断推荐「增量候选」——不按需求字面关键词机械匹配、不写死清单、不限 SDK；候选里必须包含继承自 `F` 的已启用 skill（标注「已启用」）与增量候选一起；**eglink 收口**：eglink 下辖子 skill（easytier-mesh / adbd / mmcp / eginstall）不单独列为候选，涉及连接设备 / 组网 / ADB / MT 管理器 MCP / 装 APK 一律只列 `eglink`；按领域分组，每组 2–4 个按相关度排序。出口：候选（含继承已启用 + 增量）→ 第 3 步（每次都进，不可跳过）。
-3. **询问**（每次必做，不得跳过）：无论新项目 / 有 `F` 继承 / 有无增量候选，都必须调用 interaction_ask 弹窗**列出本轮全部候选**（可多轮弹窗，全部列完；守 `ASK`）——已启用的继承 skill（标「已启用」）+ 增量候选，由用户勾选确认本轮最终参与开发的 `C`（继承项被取消勾选则本轮不执行该项）；无增量候选时同样列出已启用清单多选确认（取消勾选即本轮不执行）；连已启用也为空时出「继续执行」「重新选型」「取消」确认题（「重新选型」→ 回第 2 步，「取消」→ 停并如实报）；不允许只用正文问或省略。出口：`C` 已确定 → 第 4 步。
-4. **读 skill 与偏差审计**（动 `D` 与代码前）：读 `C` 内每个 skill 最新 `SKILL.md`；对照其硬性要求做偏差审计（符合 / 偏差 / 缺失），偏差项列入 `D` 待修；`C` 外 skill 不读不引入依赖。出口：偏差清单已出 → 第 5 步。
-5. **立 `D`**（基于偏差清单、动代码前必做）：按 `D` 的路径约定写 / 增量更新 `D`（已存在先读再改）；内容：目标与范围、任务拆解（按偏差清单拆任务，每个任务标负责的 skill 与对应偏差修复）、优先级、依赖关系、并行分组（哪些任务可并行、哪些必须串行 / 有前置）、验收标准、遗留 / 清理项；必须按「多任务并行」编排（能并行的一组任务对应并行子代理）。出口：`D` 已落盘 → 第 6 步；写失败 → 如实报并停、不动代码。
-6. **执行**：严格按 `D` 走；`C` 含多个 skill 或可拆模块时按 `D` 的并行分组开子代理并行（默认可并行；每组对应一个并行子代理，只执行自己负责的 skill），主代理汇总并集成校验；`D` 中依赖 / 共享文件冲突 / 有前置的任务串行。核对版本号 / README / CHANGELOG / module.prop 等元数据同步与实际构建验证；未实测项记「待验证 / 遗留」。出口：按 `D` 完成开发并通过集成校验 → 第 7 步；子任务失败如实记并报，不伪造结果 → 第 7 步。
-7. **落规范**：按 `S` 的流程写 / 增量更新 `F`（约定写入 `开发文档：<D 路径>`），`egspec register --project <目录> --skills <C>`，`egspec validate --project <目录>`。出口：`validate PASS（全部必填块通过）` 且已登记 → 第 8 步；FAIL 按缺块补齐重验，仍 FAIL 如实报 → 仍进第 8 步。
-8. **汇报**：报 `F` 绝对路径、`D` 路径、`C` 与各自负责面、偏差审计结论与修复、未勾选 / 未采用项、待验证 / 遗留；选了 egabout 才报其关于页核对结果。出口：完成。
+1. **继承检查**：`egdev check`（缺任何下辖 skill / CLI → 报缺并停）；调 `egspec show --project <项目目录>` 拿 `AGENTS.md` 已启用清单，用于第 2 步标「已启用」。`egspec` 失败 → 如实报，退化为直接读项目根 `AGENTS.md` 并在汇报注明。出口：已启用清单已得 → 第 2 步。
+2. **询问**（每次必调，不得跳过）：`egdev list` 取 7 个可勾选下辖 skill 的名称 + 版本 + 负责面；调 interaction_ask 弹窗列出**全部 7 个可勾选 skill**（旧项目已启用的标「已启用」；egspec 固定项不列），用户多选本轮要用的 `C`（守 `ASK`）；未回复不继续、不改 `AGENTS.md`。出口：`C` 已确定 → 第 3 步；`C` 为空 → 停并如实报。
+3. **执行**：对 `C` 内每个 skill 读环境最新 `SKILL.md`，按其自身流程 / CLI 走（不抄内容）；多 skill / 可拆模块默认可并行子代理（每组只跑自己负责的 skill），主代理汇总并集成校验；未实测 / 未构建记「待验证 / 遗留」。出口：`C` 内各 skill 按其流程完成 → 第 4 步。
+4. **落规范**（固定）：按 egspec 最新流程落 `AGENTS.md`、`egspec register`、`egspec validate`。出口：`validate PASS（全部必填块通过）` 且已登记 → 第 5 步；FAIL 按缺块补齐重验，仍 FAIL 如实报 → 仍进第 5 步。
+5. **汇报**：`C` 与各自负责面、各 skill 结果、未选 / 未采用项、待验证 / 遗留。出口：完成。
 
 ## ASK（interaction_ask 硬限制）
 
-- 一轮最多 4 题 × 每题 2–4 个选项；选项必须是实际答案（如具体 skill 名 + 简短负责面），不得是「上传图片」等操作，不用「其他，请填写」变相自由输入。
-- 一轮放不下（候选多 / 领域多）就按领域分多轮 interaction_ask 弹完，全部候选都要列到；单题候选 >4 拆多题。
-- 某领域仅 1 个候选 → 并入相邻领域，或设「采用 <name>」「不采用」两个选项，不默认启用；无候选的领域删去。
-- 已启用的继承 skill 也要在弹窗里列出让用户确认（不隐藏、不只列增量）；用户未回复不改 `F`、不替其选型、不跳过弹窗继续。
+- 一轮最多 4 题 × 每题 2–4 个选项；选项必须是实际答案（skill 名 + 一句负责面），不得是「上传图片」等操作，不用「其他，请填写」变相自由输入。
+- 7 个可勾选 skill 全部列出：一次放不下（单题 >4 个选项）就分多轮 interaction_ask 弹完，直到 7 个全部列完；egspec 固定项不进弹窗。
+- 每次执行必调 interaction_ask（新项目 / 旧项目一样），不能跳过、不能只正文问；用户未回复不继续、不改 `AGENTS.md`。
 
 ## 红线
 
-- 用户点名 / 选中 egdev 即按本流程调度，不只解释；开发请求先选型后动代码，未立 `D` 不动代码。
-- 只调度不内联替代：规范派 `S`；子 skill 或 CLI 未装 → 报缺并停，不手写替代。
-- 候选来自当前环境 skill 清单（不写死清单、不依赖索引 CLI）；不替用户猜选，`C` 外 skill 不读不引入依赖；守 `ASK`；每次执行必调 interaction_ask，跳过或只正文问即违规。
-- 不伪造验证：未实测 / 未构建标「待验证」，结论以实际命令输出为准。
-- 数据只写 `~/.egdev/projects.json`、`F` 与 `D`（`projects.json` / `F` 经 `S` 写入）；项目代码 / 产物由 `C` 内 skill 按 `D` 修改；`F` / `D` 已存在先读后增量改，不覆盖既有内容。
+- 只调度不内联替代：按 `C` 内每个 skill 自身最新版流程 / CLI 执行；缺失（`egdev check` exit 1）→ 报缺并停，不手写替代。
+- 每次执行必调 interaction_ask，跳过或只正文问即违规；用户未回复不继续、不改 `AGENTS.md`。
+- 下辖清单固定这 8 个（7 可勾选 + 固定 egspec）；eglink 下子 skill（easytier-mesh / adbd / mmcp / eginstall）不列、走 eglink；不自判候选清单。
+- 始终用各 skill 环境最新版，不写死版本号。
+- 不写业务代码；项目数据由各自 CLI 写入（egspec 写 `AGENTS.md` 与 `~/.egdev/projects.json`），egdev 自身不写项目数据。
