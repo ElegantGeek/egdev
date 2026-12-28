@@ -198,7 +198,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | skill | 版本 | 结果 | description 字数 | 备注 |
 |---|---|---|---|---|
 | `egdev` | V3.0.0 | **PASS**（H1–H7） | 472 | 7 步均含出口；正文 30 非空行；sha256 `05ed660f1a23` |
-| `egindex` | V1.1.1 | **PASS**（H1–H7） | 428 | 单正文 + PROG 1 项 `egindex.py`；正文 26 行；sha256 `84f1626fcf50` |
+| `egindex` | V1.2.0 | **PASS**（H1–H7） | 765 | 单正文 + PROG 1 项 `egindex.py`；正文 30 行；sha256 `73a5887c6e0a` |
 | `egspec` | V1.1.0 | **PASS**（H1–H7） | 343 | 单正文 + PROG 1 项 `egspec.py`；正文 19 行；sha256 `bce54b1331d9` |
 | `egabout` | V1.0.0 | **PASS**（H1–H7） | 437 | 单正文 + PROG 1 项 `egabout.py`；正文 21 行 |
 
@@ -219,7 +219,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 ### 10.4 本地仓库与远端
 
 - 本地 egdev 仓库（`docs/` 与 `SKILL.md`、`README.md`）：`SKILL.md`（V3.0.0）、`README.md`、`docs/egdev-开发文档.md`、`docs/egdev-修复文档.md` 已同步；commit 并推送到 `ElegantGeek/egdev` main（commit hash 见交付汇报）。
-- `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.0.1，2026-12-28 EGS 审查修补）；`egspec` 已并入 egdev 本仓库 `egspec/` 子目录（`SKILL.md` + `egspec.py` + `README.md` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补；原独立仓库 `ElegantGeek/egspec` 已删）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
+- `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.2.0，2026-12-28：owner 自有 skill 识别 + eglink 下辖子 skill 收口）；`egspec` 已并入 egdev 本仓库 `egspec/` 子目录（`SKILL.md` + `egspec.py` + `README.md` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补；原独立仓库 `ElegantGeek/egspec` 已删）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
 
 ---
 
