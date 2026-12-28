@@ -1,8 +1,8 @@
 ---
 name: egspec
-description: "V1.1.0 · 项目开发规范文件 AGENTS.md（F）与 ~/.egdev/projects.json（P）管理：继承检查 show（读 F 与登记状态、判继承分支）、按六块模板落规范 / 增量读写 F、登记项目与已启用 skill register、模板六块校验 validate。触发词：AGENTS.md、项目规范文件、项目登记、项目已启用 skill、校验 AGENTS.md、项目继承检查、devspec、egspec。仅当要读写 / 校验项目 AGENTS.md 或维护 projects.json 项目登记时使用；不用于选型 / 刷索引（走 egindex / egdev）、不用于关于页引用清单核对（走 egabout）、不替 agent 判断约定内容与选型勾选。"
+description: "V1.1.1 · 项目开发规范文件 AGENTS.md（F）与 ~/.egdev/projects.json（P）管理：继承检查 show（读 F 与登记状态、判继承分支）、按六块模板落规范 / 增量读写 F（约定可写可选 `开发文档：<D 路径>`）、登记项目与已启用 skill register、模板六块校验 validate。触发词：AGENTS.md、项目规范文件、项目登记、项目已启用 skill、校验 AGENTS.md、项目继承检查、devspec、egspec。仅当要读写 / 校验项目 AGENTS.md 或维护 projects.json 项目登记时使用；不用于选型 / 刷索引（走 egindex / egdev）、不用于关于页引用清单核对（走 egabout）、不替 agent 判断约定内容与选型勾选。"
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   category: "workflow"
   tags: "devspec, agents-md, project, workflow, audit"
   owner: "ElegantGeek"
@@ -40,6 +40,7 @@ metadata:
   - 构建验证命令与环境：<命令 / JDK / Gradle / ANDROID_HOME / --no-daemon 等>
   - 目录禁区 / 用户约束：<...>
   - 基线：<git 提交 / 无 git 时的文件清单>
+  - 开发文档：<D 路径>（可选）
 - 偏差审计：<符合 / 偏差 / 修复结果>
 - 待验证 / 遗留：<未实测项 / 缺口>
 - 引用清单（关于页展示）：
