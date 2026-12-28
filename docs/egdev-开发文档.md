@@ -1,7 +1,7 @@
-# egdev V3.2.0 开发文档（纯调度 + 三 skill 拆分）
+# egdev V3.2.1 开发文档（纯调度 + 三 skill 拆分）
 
-- 版本：V3.2.0（纯调度；选型后、执行前先立开发文档并按多任务并行编排）
-- 日期：2026-12-28（V3.2.0 立开发文档）
+- 版本：V3.2.1（纯调度；选型后、执行前先立开发文档并按多任务并行编排；触发词覆盖开发 / 修改类请求）
+- 日期：2026-12-28（V3.2.1 触发词扩展）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`（`config.json` + `skills-index.json` 归 egindex；`projects.json` 归 egspec）
 - 配套 skill：`egindex` V1.1.1（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（独立仓库 `ElegantGeek/egspec`）、`egabout` V1.0.1（各自的开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
@@ -18,7 +18,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 | skill | 版本 | 职责（DUTY） | 数据 / 产物 | CLI |
 |---|---|---|---|---|
-| `egdev` | V3.2.0 | 调度：刷索引 → 继承检查 → 选型（每次必做）→ 询问 → 立开发文档 → 执行 → 落规范 → 汇报 | 只写调度产物 `D`（项目开发文档） | 无（调子 CLI + 读子 SKILL.md） |
+| `egdev` | V3.2.1 | 调度：刷索引 → 继承检查 → 选型（每次必做）→ 询问 → 立开发文档 → 执行 → 落规范 → 汇报 | 只写调度产物 `D`（项目开发文档） | 无（调子 CLI + 读子 SKILL.md） |
 | `egindex` | V1.1.1 | 全局 skill 索引维护：初始化 / 增量刷新 / 粗筛 / 速览 / 统计 | `~/.egdev/config.json`、`~/.egdev/skills-index.json` | `egindex init/refresh/query/brief/stat` |
 | `egspec` | V1.1.0 | 项目开发规范文件 `AGENTS.md` 与 `~/.egdev/projects.json`：继承检查 / 落规范 / 登记 / 校验 | `~/.egdev/projects.json`、项目 `AGENTS.md` | `egspec show/register/validate` |
 | `egabout` | V1.0.1 | 关于页引用清单：扫依赖 / 核对缺项 / 列引用清单 / 补写关于页（可单独用于老项目；在 egdev 中只是索引普通候选，勾选才执行） | 只读 `AGENTS.md` + 项目文件 | `egabout scan/check/list` |
@@ -32,8 +32,8 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 ### 1.3 触发边界（description 声明）
 
-- `egdev`：仅当要开发 / 开新项目或首次建立项目开发规范时使用；不用于只刷索引（走 egindex）、只读写 `AGENTS.md` / 登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。description 表述为「继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选并 interaction_ask 问（已启用不重复问）」。
-- 三个子 skill 各自有 description 与触发词（见各自 SKILL.md 与开发文档），互不越界。
+- `egdev`：仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用。触发词覆盖开发 / 修改类请求：开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做，以及开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。边界：不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只刷索引（走 egindex）、只读写 `AGENTS.md` / 登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。
+- 三个子 skill 各自有 description 与触发词（见各自 SKILL.md 与开发文档），互不越界；与 `egs` 触发词（skill / 技能 / EGS / 审 skill / 改 skill 等）零重叠：skill 本身的创建 / 改造 / 审查走 egs，不进 egdev。
 
 ---
 
@@ -183,6 +183,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 | V3.0.0 | 2026-12-28 | **拆分重构（major）**：egdev 降为纯调度（仿 eglink：只定先后 / 派活 / 失败去向，不抄子 skill 内容）；索引拆到 egindex V1.0.0（`~/.egdev/config.json` + `skills-index.json`，CLI init/refresh/query/brief/stat）；规范文件与登记拆到 egspec V1.0.0（`AGENTS.md` + `projects.json`，CLI show/register/validate）；关于页引用清单拆到 egabout V1.0.0（CLI scan/check/list）；流程改为 7 步纯调度（刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报），保留 ASK 硬限制与 V2 红线；`~/.egdev/` 数据兼容不迁移 |
 | V3.1.0 | 2026-12-28 | **选型开放（minor）**：① 继承检查三态（有 `F` / 仅登记 / 皆无）都汇入第 3 步选型，删「有新领域才补选」「不重复问已记录项」截断；② 第 3 步选型每次必做：通读索引并结合需求与项目现状（UI / 日志 / MCP / 保活 / 发布等，`F` 未覆盖的、索引新出现的如 egabout）自主判断「增量候选」，已启用不重复列；③ egabout 从写死的第 6 步移出，降为索引普通候选（删键 `A`，红线去关于页固定派活，汇报仅当选了才提）；④ 选型与询问拆为第 3 / 第 4 步：agent 判断无值得问的新候选 → 跳过第 4 步直接第 5 步执行并在 `F` 注明；⑤ `ASK` 改为「已在 `C` 的已启用 skill 不重复问；每次仍由 agent 看索引判断有无值得问的新候选」；⑥ description 去掉「有新领域才补选」「egabout 核对关于页引用清单」固定表述 |
 | V3.2.0 | 2026-12-28 | **开发前先立开发文档（minor）**：① 第 4 步询问（`C` 确定）后、执行前新增第 5 步「立 `D`」——按 `D` 路径约定写 / 增量更新开发文档（默认项目根 `开发文档.md`，已有 `docs/` 或用户指定按其惯例，已存在先读再改），内容含目标与范围、任务拆解（每个任务标负责的 skill）、优先级、依赖关系、并行分组（可并行 / 必须串行或有前置）、验收标准、遗留 / 清理项，必须按「多任务并行」编排（能并行的一组任务对应并行子代理）；② 执行严格按 `D` 走，并行分组对应并行子代理；③ 流程改为 8 步（刷索引 → 继承检查 → 选型 → 询问 → 立 `D` → 执行 → 落规范 → 汇报）；④ 新增键 `D`；description 加「选型后先立开发文档（多任务并行编排）再执行」；红线补「未立 `D` 不动代码」、数据落盘补 `D` |
+| V3.2.1 | 2026-12-28 | **触发词扩展（patch）**：description 触发词扩为开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做 + 原有 egdev 触发词；「仅当」改为要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范；边界补「不用于 skill 本身的创建 / 改造 / 审查（走 egs）」；与 egs 触发词零重叠；description 580 字 ≤1024 |
 
 ---
 
@@ -230,3 +231,11 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 
 - `egs-lint` 0.4.4（spec EGS 4.1.3）：PASS（H1–H7；description 473 字；8 步均含出口；正文 31 非空行；6784 B；sha256 `a1cebdbf284d`）。
 - 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过；新增键 `D`，执行步骤改为严格按 `D` 走，红线「未立 `D` 不动代码」，红线 5 数据落盘含 `D`。
+
+---
+
+## 13. V3.2.1 审查与验证（2026-12-28）
+
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：PASS（H1–H7；description 580 字；8 步均含出口；7057 B；sha256 `10e9c2bf9e6d`）。
+- 触发判定：3 条应触发（「帮我改一下这个项目加个导出功能」「修一下这个 bug」「继续做上次没做完的重构」）命中；3 条近似负样本（「帮我审一下这个 skill」「把 skill 规范改成 EGS」「只刷新一下 skill 索引」）分别走 egs / egindex，不误触。
+- 与 egs description 触发词集合交集为空；egs 的「skill / 技能 / 审 skill / 改 skill / 建技能 / EGS」均不在 egdev 触发词内。

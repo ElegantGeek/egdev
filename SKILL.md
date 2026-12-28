@@ -1,8 +1,8 @@
 ---
 name: egdev
-description: "V3.2.0 · 通用项目开发调度（不限平台，纯调度不抄子 skill）：接开发 / 开新项目请求时依次派活——egindex 刷全局索引 → egspec 继承检查（继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选并 interaction_ask 问，已启用不重复问）→ 选型后先立开发文档（多任务并行编排）再执行选中 skill（偏差审计、可并行子代理、集成校验）→ egspec 落规范与登记 → 汇报。候选不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目是否走 egr 发布流程），不写死清单。触发词：开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。仅当要开发 / 开新项目或首次建立项目开发规范时使用；不用于只刷索引（走 egindex）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
+description: "V3.2.1 · 通用项目开发调度（不限平台，纯调度不抄子 skill）：接开发 / 修改项目类请求时依次派活——egindex 刷全局索引 → egspec 继承检查（继承的已启用 skill 预填，仍由 agent 通读索引结合项目现状自主判断新增候选并 interaction_ask 问，已启用不重复问）→ 选型后先立开发文档（多任务并行编排）再执行选中 skill（偏差审计、可并行子代理、集成校验）→ egspec 落规范与登记 → 汇报。候选不按需求字面关键词机械匹配，主动补全用户没提但值得问的能力（如新项目是否走 egr 发布流程），不写死清单。触发词：开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做、开发规范、开发规格、egdev、开新项目、我要开发一个项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只刷索引（走 egindex）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
 metadata:
-  version: "3.2.0"
+  version: "3.2.1"
   category: "workflow"
   tags: "egdev, devspec, workflow, project, scaffold, skill-selection, index, audit"
   owner: "ElegantGeek"
