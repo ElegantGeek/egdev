@@ -4,7 +4,7 @@
 - 日期：2026-12-28（V3.4.1 子项目边界明确）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 全局数据目录：`~/.egdev/`（`config.json` + `skills-index.json` 归 egindex；`projects.json` 归 egspec）
-- 固定对接子项目（仅两个）：`egindex` V1.2.0（独立仓库 `ElegantGeek/egindex`）、`egspec` V1.1.0（本仓库 `egspec/` 子目录）；其余 skill（egui / eglc / egm / egk / egr / egabout 等）只是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目（各自开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
+- 固定对接子项目（仅两个）：`egindex` V1.2.0（本仓库 `egindex/` 子目录）、`egspec` V1.1.0（本仓库 `egspec/` 子目录）；其余 skill（egui / eglc / egm / egk / egr / egabout 等）只是从索引选进 `C` 的候选执行 skill，不是 egdev 的子项目（各自开发文档：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`）
 - 总设计文档：`egdev-V3-拆分开发文档.md`
 - 复盘来源：「MiHomeMcp v1.6.1 复盘」、「米家桥 v5.2.0 复盘」（V2 时代）
 
@@ -219,7 +219,7 @@ egdev 是**通用项目开发调度**（不限平台）：只决定先后、派�
 ### 10.4 本地仓库与远端
 
 - 本地 egdev 仓库（`docs/` 与 `SKILL.md`、`README.md`）：`SKILL.md`（V3.0.0）、`README.md`、`docs/egdev-开发文档.md`、`docs/egdev-修复文档.md` 已同步；commit 并推送到 `ElegantGeek/egdev` main（commit hash 见交付汇报）。
-- `egindex` 已建独立仓库 `ElegantGeek/egindex`（`SKILL.md` + `egindex.py` + `docs/egindex-开发文档.md`，V1.2.0，2026-12-28：owner 自有 skill 识别 + eglink 下辖子 skill 收口）；`egspec` 已并入 egdev 本仓库 `egspec/` 子目录（`SKILL.md` + `egspec.py` + `README.md` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补；原独立仓库 `ElegantGeek/egspec` 已删）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
+- `egindex` 已并入 egdev 本仓库 `egindex/` 子目录（`SKILL.md` + `egindex.py` + `README.md` + `docs/egindex-开发文档.md`，V1.2.0，2026-12-28：owner 自有 skill 识别 + eglink 下辖子 skill 收口；原独立仓库 `ElegantGeek/egindex` 已删）；`egspec` 已并入 egdev 本仓库 `egspec/` 子目录（`SKILL.md` + `egspec.py` + `README.md` + `docs/egspec-开发文档.md`，V1.1.0，2026-12-28 EGS 审查修补；原独立仓库 `ElegantGeek/egspec` 已删）；`egabout` 暂不建 GitHub 仓库；文档路径：`egindex-开发文档.md`、`egspec-开发文档.md`、`egabout-开发文档.md`（项目目录下）。
 
 ---
 

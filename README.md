@@ -6,7 +6,7 @@
 
 egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、不抄子 skill 内容。接开发 / 开新项目请求时按序派活：
 
-- **egindex**（V1.2.0，[ElegantGeek/egindex](https://github.com/ElegantGeek/egindex)）：维护 `~/.egdev/config.json` + `skills-index.json`，CLI `init / refresh / query / brief / stat`。
+- **egindex**（V1.2.0，本仓库 [`egindex/`](egindex/) 子目录）：维护 `~/.egdev/config.json` + `skills-index.json`，CLI `init / refresh / query / brief / stat`。
 - **egspec**（V1.1.0，本仓库 [`egspec/`](egspec/) 子目录）：维护项目根 `AGENTS.md` 与 `~/.egdev/projects.json`，CLI `show / register / validate`。
 - **egabout**（V1.0.1）：核对 / 整理项目「关于」页引用清单（EG 系列 + 第三方开源），CLI `scan / check / list`，可单独用于老项目。
 
@@ -50,6 +50,11 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 ├── docs/
 │   ├── egdev-开发文档.md      # V3.4.1 架构、调度流程、数据所有权与版本历史
 │   └── egdev-修复文档.md      # 复盘问题与修复记录（R1–R16 + 审查 + V3.0.0 拆分 + V3.1.0 选型开放 + V3.2.0 开发文档 + V3.2.1 触发扩展 + V3.3.0 必问弹窗 + V3.3.1 审查修补 + V3.4.0 继承 skill 上弹窗 + V3.4.1 子项目边界）
+├── egindex/                  # 固定子项目 egindex（V1.2.0）
+│   ├── SKILL.md              # egindex skill 本体
+│   ├── egindex.py            # 零依赖 python3 CLI 源码
+│   ├── README.md             # 子项目说明
+│   └── docs/egindex-开发文档.md
 ├── egspec/                   # 固定子项目 egspec（V1.1.0）
 │   ├── SKILL.md              # egspec skill 本体
 │   ├── egspec.py             # 零依赖 python3 CLI 源码
@@ -71,6 +76,8 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 
 - [docs/egdev-开发文档.md](docs/egdev-开发文档.md)：V3.4.1 定位与拆分动机、数据所有权、8 步调度与失败去向、ASK / 红线、三个子 CLI 契约摘要、`AGENTS.md` 模板、版本历史与验证记录。
 - [docs/egdev-修复文档.md](docs/egdev-修复文档.md)：V1.1.1 → V3.4.1 的逐条修复记录（R1–R16、V2.0.1 / V2.1.1 EGS 审查修补、V3.0.0 拆分重构 M1–M8、V3.1.0 选型开放 N1–N6、V3.2.0 立开发文档 P1–P4、V3.2.1 触发词扩展 Q1、V3.3.0 必问弹窗 T1–T3、V3.3.1 EGS 审查修补 U1–U3、V3.4.0 继承 skill 上弹窗 W1–W4、V3.4.1 子项目边界 X1）。
+- [egindex/README.md](egindex/README.md)：固定子项目 egindex（V1.2.0）说明。
+- [egindex/docs/egindex-开发文档.md](egindex/docs/egindex-开发文档.md)：egindex 设计、CLI 契约、实测记录与版本历史。
 - [egspec/README.md](egspec/README.md)：固定子项目 egspec（V1.1.0）说明。
 - [egspec/docs/egspec-开发文档.md](egspec/docs/egspec-开发文档.md)：egspec 设计、CLI 契约、六块判定、实测记录与版本历史。
 
@@ -83,7 +90,7 @@ egdev 是给 AI Agent 使用的**通用项目开发调度**，不限定平台、
 - V3.2.1：触发词扩展——开发、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构、迭代、优化、升级改造、维护项目、继续做、接着做等开发 / 修改类口语请求均可触发；边界明确不用于 skill 本身的创建 / 改造 / 审查（走 egs），与 egs 触发词无重叠。
 - V3.2.0：开发前先立开发文档——第 4 步询问确定 `C` 后、第 6 步执行前新增第 5 步「立 `D`」（默认项目根 `开发文档.md`，已有 `docs/` 或用户指定按其惯例；含目标 / 任务拆解 / 优先级 / 依赖 / 并行分组 / 验收 / 遗留清理，按多任务并行编排）；执行严格按 `D` 走，并行分组对应并行子代理；红线补「未立 `D` 不动代码」；流程 8 步。
 - V3.1.0：选型开放——继承检查三态都汇入第 3 步选型（删「有新领域才补选 / 不重复问已记录项」截断）；选型每次必做（通读索引 + 结合需求与项目现状自主判断增量候选，已启用不重复列）；egabout 不再写死为收尾步骤，降为索引普通候选，选了才按其流程执行并汇报关于页核对；`ASK` 改为「已在 `C` 的已启用 skill 不重复问，每次仍由 agent 判断有无值得问的新候选」。
-  - 子 skill 版本：egindex V1.2.0（独立仓库 ElegantGeek/egindex）；egspec V1.1.0（本仓库 `egspec/` 子目录）；egabout V1.0.1。
+  - 子 skill 版本：egindex V1.2.0（本仓库 `egindex/` 子目录）；egspec V1.1.0（本仓库 `egspec/` 子目录）；egabout V1.0.1。
 - V3.0.0：拆分重构——egdev 降为纯调度；索引 / 规范文件 / 关于页拆给 egindex / egspec / egabout（各带零依赖 CLI）；`~/.egdev/` 数据兼容不迁移。
 - V2.1.1：EGS 4.0.0 审查精简。
 - V2.1.0：强化候选自主性（agent 通读索引自判、不写死清单）。
