@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V3.5.0）
+# egdev 修复文档（V1.1.1 → V4.0.0）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
-- 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度；同时拆出 `egindex` / `egspec` / `egabout` 三个新 skill）
-- 当前版本：V3.5.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改）
+- 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
+- 当前版本：V4.0.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -25,7 +25,7 @@
 | R9 | 用户约束（只发 APK 不碰 ADB）未入约定 | 流程 6；`F` 模板「约定 · 目录禁区 / 用户约束」 | 已修复 V2.0.0 |
 | R10 | 选中 egdev 只解释未执行 | 红线 1 | 已修复 V2.0.0 |
 | R11 | egdev 开发完才补跑（先动手后选型） | 红线 1；流程 1–4 | 已修复 V2.0.0 |
-| R12 | 「最新版」版本口径 | 键 `E`（`config.json`）；流程 1；流程 6；`F` 模板 | 已修复 V2.0.0 |
+| R12 | 「最新版」版本口径 | 键 `E`（`旧配置文件`）；流程 1；流程 6；`F` 模板 | 已修复 V2.0.0 |
 | R13 | 每次全量清点开销大 | 键 `E`；流程 1 增量刷新；流程 2；流程 3 | 已修复 V2.0.0 |
 | R14 | 规范落盘后未复跑审查 / 完整集成测试 | 流程 5 集成校验；流程 6 / 7 | 已修复 V2.0.0 |
 | R15 | 「关于」页面未列全引用过的项目与组件（EG 系列 + 第三方开源） | 流程 6；流程 7 收尾核对；`F` 模板「引用清单（关于页展示）」 | 已修复 V2.0.0 |
@@ -49,7 +49,7 @@
 - **来源**：doc1 §2 阶段 2 #4、§3 #4（EGK 用户目录 4.0.2 vs 仓库 4.0.1；EGM 1.4.4 vs 1.4.3）。
 - **现象**：同一 skill 存在多份副本（用户技能目录、SDK 仓库内、项目 vendor），版本不一致，靠人工判断以哪份为准。
 - **根因**：V1 每次只做「目录扫描」，没有统一权威来源与版本索引；项目内副本易被误当最新。
-- **修复动作**：`~/.egdev/skills-index.json` 只扫环境 skill 根（内置 `.skills` + user `.user_skills` + connector），每项记录 `scope / path / version / hash`；红线明确「索引只认环境 skill 根目录，不认项目内副本」。
+- **修复动作**：`~/.egdev/索引数据文件` 只扫环境 skill 根（内置 `.skills` + user `.user_skills` + connector），每项记录 `scope / path / version / hash`；红线明确「索引只认环境 skill 根目录，不认项目内副本」。
 - **落点**：键 `E`；流程 1「E 检查」；红线 2。
 - **状态**：已修复（V2.0.0）。
 
@@ -67,7 +67,7 @@
 - **来源**：doc2 §3.2（`MainActivity.kt` 7 个 `Unresolved reference 'symbol'`）、§3.7（EGUI skill V1.7.1 已注明 `miuix-icons-symbol` 例外）。
 - **现象**：按旧口径「只声明 EGUI 坐标」未显式加 `top.yukonga.miuix.kmp:miuix-icons-symbol:0.9.5`，编译失败；最新 skill 已写明该例外。
 - **根因**：执行时未以最新 `SKILL.md` 为准；依赖声明未纳入偏差核对。
-- **修复动作**：`config.json` 固化 `version_policy=最新版`；流程 5 先读 `C` 内最新 `SKILL.md` 再改依赖，依赖例外作为偏差审计项核对并修复。
+- **修复动作**：`旧配置文件` 固化 `version_policy=最新版`；流程 5 先读 `C` 内最新 `SKILL.md` 再改依赖，依赖例外作为偏差审计项核对并修复。
 - **落点**：键 `E`（`config.version_policy`）；流程 1；流程 5 偏差审计。
 - **状态**：已修复（V2.0.0）。
 
@@ -139,8 +139,8 @@
 - **来源**：doc1 §2 阶段 1（用户「直接强制对齐最新版」）、阶段 2 #4；doc2 §1.6（用户「都用最新版哈」，`AGENTS.md` 版本列写“最新版”）。
 - **现象**：V1 模板要求写 `<Vx.y.z>` 具体版本号，与用户「最新版」口径冲突；版本号漂移后规范失真。
 - **根因**：版本口径未写入配置与模板。
-- **修复动作**：`config.json` 固化 `version_policy=最新版`；`F` 已启用 skill 表格改为 `skill + 负责面`，不写死版本号；模板约定写明「版本口径：最新版（以环境 skill 根当前版本为准）」。
-- **落点**：键 `E`（`config.json`）；流程 1；流程 6；`F` 模板。
+- **修复动作**：`旧配置文件` 固化 `version_policy=最新版`；`F` 已启用 skill 表格改为 `skill + 负责面`，不写死版本号；模板约定写明「版本口径：最新版（以环境 skill 根当前版本为准）」。
+- **落点**：键 `E`（`旧配置文件`）；流程 1；流程 6；`F` 模板。
 - **状态**：已修复（V2.0.0）。
 
 ### R13 每次全量清点开销大
@@ -148,7 +148,7 @@
 - **来源**：doc2 §1.6 第 3 步（实时扫描两个 skill 根逐个读 `SKILL.md` 得到全量清单）；doc1 阶段 1 清点。
 - **现象**：每次会话都全量扫目录 + 读 description，100+ 个 skill 重复开销大。
 - **根因**：V1 无持久化索引，每次都从零清点。
-- **修复动作**：`~/.egdev/skills-index.json` 首次初始化后持久化；后续流程 1 按 hash / stat 对比只重读新增 / 变更、删已消失项；流程 3 直接查索引匹配；流程 2 继承 / 登记时直接执行不重问。
+- **修复动作**：`~/.egdev/索引数据文件` 首次初始化后持久化；后续流程 1 按 hash / stat 对比只重读新增 / 变更、删已消失项；流程 3 直接查索引匹配；流程 2 继承 / 登记时直接执行不重问。
 - **落点**：键 `E`；流程 1「E 检查」；流程 2；流程 3。
 - **状态**：已修复（V2.0.0）。
 
@@ -180,7 +180,7 @@
 - **现象**：V2.0.x 第 3 步按需求字面关键词机械匹配，用户没提发布时就不出现发布（`egr`），用户无法在开工前决定是否走 EGR 发布流程。
 - **根因**：第 3 步与 description 把候选筛选写成「按需求匹配」，缺少 agent 通读索引、结合项目类型 / 阶段 / 需求主动补全的授权。
 - **修复动作**：
-  1. 第 3 步改为：通读 `E/skills-index.json`（`name / summary / domains` 只作参考），结合项目类型、阶段与需求自行判断该推荐哪些 skill；不局限于需求字面关键词，要主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程）；按领域分组，每组 2–4 个候选并按相关度排序；不写死清单。
+  1. 第 3 步改为：通读 `E/索引数据文件`（`name / summary / domains` 只作参考），结合项目类型、阶段与需求自行判断该推荐哪些 skill；不局限于需求字面关键词，要主动补全用户没提但值得问的能力（如新项目该不该走 EGR 发布流程）；按领域分组，每组 2–4 个候选并按相关度排序；不写死清单。
   2. description 同步：无继承时由 agent 通读 skills-index（name / summary / domains 仅作参考），结合项目类型、阶段与需求自行判断候选——不局限于需求字面关键词，主动补全用户没提但值得问的能力（如新项目该不该走 egr 发布流程），不写死清单。
   3. 不引入任何写死的必查领域 / 必问题目清单；`ASK` 节保持通用硬限制（含仅 1 个候选时设「采用 <name>」「不采用」两选项的规则）。
 - **落点**：流程 3 匹配；description。
@@ -206,7 +206,7 @@
 | C1 | description 未写「`F` 继承时有新领域才补选」，与第 2 步不完全一致 | description 补「（不重复询问，有新领域才补选）」 | description |
 | C2 | 第 2 步「`projects.json` 有登记但无 `F`」分支未明示登记 skill 并入 `C` | 补「按登记补写 `F`、登记 skill 并入 `C` 后直接进第 5 步」 | 流程 2 |
 | C3 | 第 3 步「按领域分 2–4 个候选」未写「每组」与排序，与开发文档 §6.2 不一致 | 改为「按领域分组，每组 2–4 个候选并按相关度排序」 | 流程 3 |
-| C4 | 键 `E` 定义 `parallel_subagents`，但第 5 步未引用该配置开关 | 第 5 步补并行条件「且 `config.json` `parallel_subagents=true` 时」 | 流程 5 |
+| C4 | 键 `E` 定义 `parallel_subagents`，但第 5 步未引用该配置开关 | 第 5 步补并行条件「且 `旧配置文件` `parallel_subagents=true` 时」 | 流程 5 |
 | C5 | 键 `E` 的 `projects.json` 末项写「时间」，与 `projects.json` 字段 `updated_at` 不一致 | 改为「更新时间」 | 键 `E` |
 | C6 | 开发文档 §1.3 写 V1.1.1 红线为「4 条」，实为 3 条；版本历史未记 V2.0.1 与「引用清单」 | 修正文档并补 V2.0.1 版本记录 | 开发文档 §1.3 / §11 / §12 |
 
@@ -220,7 +220,7 @@
 |---|---|---|---|
 | D1 | 第 6 步把 `F` 必含区块和 `projects.json` 结构又列一遍，与下方模板、键 `E` 重复（L1） | 第 6 步压缩为「按下方模板写 / 增量更新 `F`，并登记 `E/projects.json`」 | 流程 6 |
 | D2 | 红线 2 重复第 1 步已列的 skill 根目录清单（L1） | 红线 2 去掉括号列举，只保留「索引只认环境 skill 根目录，不认项目内副本」 | 红线 2 |
-| D3 | 红线 2「实时匹配」措辞与第 3 步「agent 通读索引自主判断、不按字面机械匹配」不一致（L2） | 改为「候选来自 `E/skills-index.json` 当前索引，不写死清单」 | 红线 2 |
+| D3 | 红线 2「实时匹配」措辞与第 3 步「agent 通读索引自主判断、不按字面机械匹配」不一致（L2） | 改为「候选来自 `E/索引数据文件` 当前索引，不写死清单」 | 红线 2 |
 | D4 | 第 3 步末尾括号仍列出「UI → egui、日志 → eglc…」的领域→skill 映射示例，易被当成固定清单，与用户初衷「给 agent 自主判断权」相悖（L3） | 删除枚举示例，改为「不写死清单、不限 SDK，也不按领域关键词机械映射，一律以索引现查为准」 | 流程 3 |
 
 - 复核：未发现写死清单 / 字段机械匹配（第 3 步为通读索引自主判断，示例仅作参考；`F` 固定区块为用户点名要求）；无新增硬性必查领域 / 必问题目。
@@ -234,11 +234,11 @@
 
 | # | V2.1.1 问题 | V3.0.0 处理 | 落点 |
 |---|---|---|---|
-| M1 | 索引初始化 / 增量刷新 / 匹配规则写死在 egdev 正文，无法单独复用与程序化 | 拆出 **egindex** V1.0.0：拥有 `~/.egdev/config.json` + `skills-index.json`，零依赖 CLI `init / refresh / query / brief / stat`；SKILL.md 只写何时调、怎么读、失败怎么办 | egindex |
+| M1 | 索引初始化 / 增量刷新 / 匹配规则写死在 egdev 正文，无法单独复用与程序化 | 拆出 **旧索引子项目** V1.0.0：拥有 `~/.egdev/旧配置文件` + `索引数据文件`，零依赖 CLI `init / refresh / query / brief / stat`；SKILL.md 只写何时调、怎么读、失败怎么办 | 旧索引子项目 |
 | M2 | `AGENTS.md` 模板、继承检查、登记写死在 egdev 正文 | 拆出 **egspec** V1.0.0：拥有 `AGENTS.md` + `~/.egdev/projects.json`，CLI `show / register / validate`；六块模板归 egspec | egspec |
 | M3 | 关于页引用清单核对只是第 7 步一句话，无法单独用于老项目 | 拆出 **egabout** V1.0.0：CLI `scan / check / list`，可单独核对 / 补写关于页与引用清单 | egabout |
 | M4 | egdev 调度流与能力细节耦合 | **egdev V3.0.0 仿 eglink 纯调度**：键 `I / S / A / C / ASK`，7 步（刷索引 → 继承检查 → 选型询问 → 执行 → 落规范 → 关于页 → 汇报），只定先后、派活与失败去向，不抄子 skill 内容 | egdev SKILL.md |
-| M5 | 失败分支散落 | 新增失败去向总表：egindex 失败报错停 / egspec 失败退化人工判断 / validate FAIL 补齐重验 / egabout FAIL 补写重跑 / 子 skill 未装报缺停不手写替代 | egdev §3.1 |
+| M5 | 失败分支散落 | 新增失败去向总表：旧索引子项目 失败报错停 / egspec 失败退化人工判断 / validate FAIL 补齐重验 / egabout FAIL 补写重跑 / 子 skill 未装报缺停不手写替代 | egdev §3.1 |
 | M6 | V2 开发文档 `projects.json` 字段写 `f` 与实际 `agents_md` 不符 | V3 文档与 egspec 以实际 `agents_md` 为准，保持数据兼容不迁移 | 文档 / egspec |
 | M7 | 选型自主性要求可能被拆分后弱化 | 保留第 3 步「agent 通读索引自判、不按字面关键词机械匹配、主动补全未提但值得问的能力（如新项目是否走 EGR 发布流程）、不写死清单」，`ASK` 硬限制照留 | egdev 流程 3 / ASK |
 | M8 | 红线可能随拆分丢失 | 保留：点名即执行、先选型后动代码、不伪造验证、`C` 外不读不引入、不替用户选、数据只写 `~/.egdev/` 与 `F`；新增「只调度不内联替代」 | egdev 红线 |
@@ -343,20 +343,20 @@
 
 ## 12. V3.4.1 子项目边界明确记录（patch）
 
-> 触发：用户确认（2026-12-28）——egdev 的子项目 / 对接项目**只有两个：egindex（`I`）与 egspec（`S`）**；egui、eglc、egm、egk、egr、egabout 等都不是 egdev 的子项目，只是从索引选进 `C` 的候选执行 skill。
+> 触发：用户确认（2026-12-28）——egdev 的子项目 / 对接项目**只有两个：旧索引子项目（`I`）与 egspec（`S`）**；egui、eglc、egm、egk、egr、egabout 等都不是 egdev 的子项目，只是从索引选进 `C` 的候选执行 skill。
 
 | # | V3.4.0 问题 | V3.4.1 处理 | 落点 |
 |---|---|---|---|
-| X1 | 职责段 / 键节 / README / 开发文档把 egindex、egspec、egabout 并称「三个子 skill」，边界不清 | SKILL.md 职责段与键节新增「固定对接的子项目只有两个：egindex（`I`）与 egspec（`S`）；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是候选执行 skill，不是子项目」；description 同步一句；README / 开发文档同步改口径（egabout 仅候选 skill） | description、职责段、键节、README、开发文档 |
+| X1 | 职责段 / 键节 / README / 开发文档把 旧索引子项目、egspec、egabout 并称「三个子 skill」，边界不清 | SKILL.md 职责段与键节新增「固定对接的子项目只有两个：旧索引子项目（`I`）与 egspec（`S`）；`C` 内其他 skill（egui / eglc / egm / egk / egr / egabout 等）是候选执行 skill，不是子项目」；description 同步一句；README / 开发文档同步改口径（egabout 仅候选 skill） | description、职责段、键节、README、开发文档 |
 
-- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 677 字）；完整 EGS 审查通过；`~/.egdev` 索引已 refresh（egdev 3.4.0 → 3.4.1；仅跑 CLI，不动 egindex 本体）。
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 677 字）；完整 EGS 审查通过；`~/.egdev` 索引已 refresh（egdev 3.4.0 → 3.4.1；仅跑 CLI，不动 旧索引子项目 本体）。
 - 状态：已落地（V3.4.1）。
 
 ---
 
 ## 13. V3.5.0 纯 review 问题全改记录（minor）
 
-> 触发：用户要求把纯 review 发现的问题全改（2026-12-28）；egindex / egspec 已并入 `/home/user/egdev` 仓库（`egindex/`、`egspec/` 子目录）且也是子项目，egspec 小改同步。
+> 触发：用户要求把纯 review 发现的问题全改（2026-12-28）；旧索引子项目 / egspec 已并入 `/home/user/egdev` 仓库（`旧索引子项目/`、`egspec/` 子目录）且也是子项目，egspec 小改同步。
 
 | # | V3.4.1 问题 | V3.5.0 处理 | 落点 |
 |---|---|---|---|
@@ -364,8 +364,27 @@
 | Y2 | 偏差审计放在执行步（立 `D` 之后），`D` 无法基于偏差清单拆任务 | 流程改 9 步：新增第 5 步「读 skill 与偏差审计（读 `C` 内每个 skill 最新 SKILL.md，符合 / 偏差 / 缺失，偏差项列入 `D` 待修）」→ 第 6 步「立 `D`（基于偏差清单拆任务，多任务并行编排；写失败如实报并停、不动代码）」→ 第 7 步「执行（严格按 `D`；并行；集成校验；元数据同步；未实测记待验证 / 遗留）」→ 第 8 步落规范 → 第 9 步汇报 | 流程 5–9、开发文档 §3 / §8 |
 | Y3 | 红线 5「数据只写 `~/.egdev/`、`F` 与 `D`」与「项目代码 / 产物由 `C` 内 skill 改」边界不清 | 红线 5 改为「egdev 自身只写 `~/.egdev/`、`F` 与 `D`；项目代码 / 产物由 `C` 内 skill 按 `D` 修改；`F` / `D` 已存在先读后增量改，不覆盖既有内容」 | 红线 5 |
 | Y4 | 触发词含裸泛词（开发 / 重构 / 迭代 / 优化 / 继续做 / 接着做）易误触 | 改带语境：开发项目、开发功能、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构项目、优化代码、迭代项目、升级改造、维护项目、继续做项目、接着做项目 + 「以及任何项目 / 功能 / 代码的开发、修改、维护请求」；保留原有明确触发词；与 egs 触发词无重叠 | description、README、开发文档 §1.3 |
-| Y5 | 重复表述：「子项目只有 egindex/egspec」在 description + 职责段 + 键节三处；「每次必调 interaction_ask」多处重复 | 子项目边界只留职责段（description 留简短一句），键节重复行删除；「每次必调 interaction_ask」保留第 4 步 + 红线（其余用「守 `ASK`」），description 留一句 | 键、流程 4、红线、ASK |
+| Y5 | 重复表述：「子项目只有 旧索引子项目/egspec」在 description + 职责段 + 键节三处；「每次必调 interaction_ask」多处重复 | 子项目边界只留职责段（description 留简短一句），键节重复行删除；「每次必调 interaction_ask」保留第 4 步 + 红线（其余用「守 `ASK`」），description 留一句 | 键、流程 4、红线、ASK |
 | Y6 | 第 4 步无增量候选时「列出清单确认」与「按当前 C 执行 / 重新选型 / 取消」二选一未定死；`validate: PASS (6/6)` 写死数字；F 未记录 `D` 路径 | 第 4 步固定为「无增量候选同样列出已启用清单多选确认（取消勾选即本轮不执行）」（连已启用也为空才出「继续执行 / 重新选型 / 取消」确认题）；落规范出口改 `validate PASS（全部必填块通过）`；`F` 约定写 `开发文档：<D 路径>`，egspec V1.1.1 模板加可选行并同步仓库 `egspec/`、`.user_skills/egspec` 与文档 / README | 流程 4 / 8、egspec SKILL（V1.1.1） |
 
-- 复核：egs-lint 0.4.4（EGS 4.1.3）egdev V3.5.0 PASS（description 724 字，sha256 `fbaee1d312cb`）、egspec V1.1.1 PASS（description 365 字，sha256 `0bc674ac9ede`）；完整 EGS 审查通过；egspec 回归 `validate: PASS (6/6)`；`~/.egdev` 索引 refresh（不动 egindex 本体）。
+- 复核：egs-lint 0.4.4（EGS 4.1.3）egdev V3.5.0 PASS（description 724 字，sha256 `fbaee1d312cb`）、egspec V1.1.1 PASS（description 365 字，sha256 `0bc674ac9ede`）；完整 EGS 审查通过；egspec 回归 `validate: PASS (6/6)`；`~/.egdev` 索引 refresh（不动 旧索引子项目 本体）。
 - 状态：已落地（V3.5.0 / egspec V1.1.1）。
+
+---
+
+## 14. V4.0.0 移除索引子项目记录（major）
+
+> 触发：用户决定（2026-12-29）——**删掉 egindex**，egdev 大改去掉索引依赖（V3.5.0 → V4.0.0，major）。
+
+| # | V3.5.0 现状 | V4.0.0 处理 | 落点 |
+|---|---|---|---|
+| Z1 | egindex 子项目存在（`.user_skills/egindex/`、CLI、仓库 `egindex/` 子目录、`~/.egdev/skills-index.json` 与 `config.json`、开发文档） | 全部删除：`.user_skills/egindex/`、`~/.local/bin/egindex`、仓库 `egindex/`（git rm）、`egdev/egindex-开发文档.md`、项目目录 `egindex-开发文档.md`、`~/.egdev/skills-index.json`（含 .bak）与 `config.json`；保留 `~/.egdev/projects.json`（egspec 用） | 文件系统 / 仓库 / 数据 |
+| Z2 | description 含 egindex / 刷全局索引；固定子项目两个；流程 9 步以「刷索引」起 | description 去掉索引字样，固定子项目只有 egspec 一个，候选来源改「当前环境可用 skill 清单（系统披露的 skill 列表 + 必要时读环境 skill 根 SKILL.md frontmatter）」，流程描述改 8 步（继承检查 → 选型 → 询问 → 读 skill 与偏差审计 → 立 D → 执行 → 落规范 → 汇报），「不用于」删「只刷索引」 | description、职责段 |
+| Z3 | 键含 `I` = egindex；职责段「固定对接子项目两个」 | 删键 `I`，保留 `F` / `S` / `C` / `D` / `ASK`；职责段改「固定对接子项目只有 egspec（`S`）一个」 | 键、职责段 |
+| Z4 | 第 1 步刷索引、第 2 步继承检查；选型依赖 `egindex brief/query` | 流程 8 步：1 继承检查 → 2 选型（候选来源=当前环境可用 skill 清单，必要时读 `.skills` / `.user_skills` 的 SKILL.md frontmatter；原 egindex 的 eglink 收口规则写入：eglink 下辖 easytier-mesh / adbd / mmcp / eginstall 不单独列候选，涉及连接设备 / 组网 / ADB / MT 管理器 MCP / 装 APK 只列 `eglink`）→ 3 询问 → 4 读 skill 与偏差审计 → 5 立 D → 6 执行 → 7 落规范 → 8 汇报 | 流程 1–8 |
+| Z5 | 第 7 步（执行）带 `~/.egdev/config.json parallel_subagents=true` 条件 | 改为「`C` 含多个 skill 或可拆模块时按 `D` 的并行分组开子代理并行（默认可并行）」，其余照旧 | 流程 6（执行） |
+| Z6 | 红线 2「索引 / 规范各自派 `I` / `S`」、红线 3「候选来自当前索引」、红线 5「数据只写 `~/.egdev/`、`F`、`D`」 | 红线 2 改「规范派 `S`」；红线 3 改「候选来自当前环境 skill 清单（不写死清单、不依赖索引 CLI）」；红线 5 改「数据只写 `~/.egdev/projects.json`、`F` 与 `D`（`projects.json` / `F` 经 `S` 写入）」；其余照旧 | 红线 |
+| Z7 | egspec description 含「/ 刷索引（走 egindex）」、红线含「不写 config.json / skills-index.json（归 egindex）」、文档有索引引用 | egspec V1.1.2（patch）：description 改「不用于选型（走 egdev）」；红线改「只写 P 与 F」；README / 开发文档清理全部索引引用 | egspec SKILL / README / 开发文档 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）egdev V4.0.0 PASS（description 795 字，sha256 `e419dd75e4b9`）、egspec V1.1.2 PASS（description 349 字，sha256 `a3b0e17c3a20`）；完整 EGS 审查通过；`egspec show` / `validate` 回归不变；`~/.egdev/projects.json` 未改动。
+- 状态：已落地（V4.0.0 / egspec V1.1.2）。

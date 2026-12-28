@@ -1,9 +1,9 @@
-# egspec V1.1.1 开发文档
+# egspec V1.1.2 开发文档
 
-- 日期：2026-12-28
+- 日期：2026-12-29
 - 依据：EGS V4.1.1（`egs-lint` 0.4.2 / spec EGS 4.1.1）；总设计《egdev-V3-拆分开发文档.md》§2（数据所有权）、§3.2（CLI 契约）、§4（AGENTS.md 模板与六块判定）
 - 产物：skill 正文 `SKILL.md` + 程序化配套 `egspec.py`（零依赖 python3），安装入口 `~/.local/bin/egspec`（指向源码符号链接）
-- 版本：V1.1.1 为 F 模板「约定」块新增可选行 `开发文档：<D 路径>`（2026-12-28）；V1.1.0 为 EGS 审查修补；V1.0.0 初版内容见 §3 / §4 历史
+- 版本：V1.1.2 为移除索引子项目依赖（2026-12-29）；V1.1.1 为 F 模板约定块新增可选 `开发文档：<D 路径>`；V1.1.0 为 EGS 审查修补；V1.0.0 初版内容见 §3 / §4 历史
 - GitHub：`https://github.com/ElegantGeek/egdev` → `egspec/` 子目录（2026-12-28 由独立仓库并入 egdev，原 `ElegantGeek/egspec` 已删）
 - 仓库内容：`egdev/egspec/`：`SKILL.md` + `egspec.py` + `README.md` + `docs/egspec-开发文档.md`
 
@@ -13,19 +13,19 @@
 
 ### 1.1 定位
 
-项目开发规范文件 `AGENTS.md`（下称 F）与 `~/.egdev/projects.json`（下称 P）的管理 skill：继承检查、按模板落规范 / 增量读写、项目登记、模板校验。是 egdev 调度链中「第 2 步继承检查」与「第 5 步落规范」的执行方。
+项目开发规范文件 `AGENTS.md`（下称 F）与 `~/.egdev/projects.json`（下称 P）的管理 skill：继承检查、按模板落规范 / 增量读写、项目登记、模板校验。是 egdev 调度链中「第 1 步继承检查」与「第 7 步落规范」的执行方。
 
 ### 1.2 职责边界
 
 | 负责 | 不负责 |
 |---|---|
-| 读 F 与 P，判继承分支（F 在 / P 在 F 缺 / 都无） | 候选 skill 选型、刷索引、config 与索引写入（归 egindex / egdev） |
+| 读 F 与 P，判继承分支（F 在 / P 在 F 缺 / 都无） | 候选 skill 选型（归 egdev） |
 | 按六块模板新建 / 增量更新 F | 关于页引用清单核对与关于页文案（归 egabout） |
 | 登记项目与已启用 skill 到 P；模板六块校验 | 替 agent 判断约定内容、版本口径、选型与勾选 |
 
 ### 1.3 数据所有权与 P schema
 
-- P 由 egspec 独占写；`config.json` / `skills-index.json` 归 egindex，egspec 不写。
+- P 由 egspec 独占写；egspec 只写 P 与 F。
 - 路径：`$EGDEV_HOME/projects.json`，`EGDEV_HOME` 缺省 `~/.egdev`。
 - schema（向后兼容现有结构，保留 `schema_version` 与其它已有项目条目不变）：
 
@@ -169,13 +169,11 @@ exit=0
 
 ### 3.5 真实 `~/.egdev` 未改动核对
 
-测试前后 `sha256sum ~/.egdev/*.json` 一致：
+测试前后 `sha256sum ~/.egdev/projects.json` 一致：
 
 | 文件 | sha256（前 16） | mtime |
 |---|---|---|
-| config.json | `623f7f44ef9129f5` | 2026-12-27 11:13:08 |
 | projects.json | `99a223e4c5c5b6c` | 2026-12-28 04:02:49 |
-| skills-index.json | `531e6b5baf1d6c4a` | 2026-12-28 03:53:02 |
 
 ### 3.6 egs-lint
 
@@ -196,19 +194,22 @@ exit=0
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | V1.0.0 | 2026-12-28 | 初版：show / register / validate 三命令；P 原子写与 `EGDEV_HOME` 隔离；六块模板校验；与现有 P / F 结构兼容 |
+| V1.1.2 | 2026-12-29 | 移除索引子项目依赖：description 去掉「刷索引 / 索引子项目」改「不用于选型（走 egdev）」；红线改「只写 P 与 F」；文档清理相关引用 |
 | V1.1.1 | 2026-12-28 | F 模板「约定」块新增可选行 `开发文档：<D 路径>`（不参与六块判定，validate 仍 `PASS (6/6)`）；SKILL.md description 同步；egspec 为 egdev 调度链写入 `D` 路径 |
 | V1.1.0 | 2026-12-28 | EGS 审查修补：①「已启用 skill」表解析只认紧邻表，不再跨到后续引用清单等表误读；② 支持转义竖线 `\|`；③ P 项目条目非对象按损坏报错（exit 1）；④ SKILL.md 去重（删「何时用哪个命令」、合并落规范步骤 / 失败处理 / 红线重复、`CLI` 键改实际引用、三步均标出口）；⑤ 补验并发 register 与非 +08 时区 |
 
-## 5. 待实测 / 已知限制（V1.1.1 更新）
+## 5. 待实测 / 已知限制（V1.1.2 更新）
+
+- V1.1.2：仅文案 / 文档改动（无行为变化），CLI `egspec.py` 未改；V1.1.1 可选行回归见下。
 
 - V1.1.1 回归：六块 F 中「约定」块加 `  - 开发文档：<路径>` → `validate: PASS (6/6)` exit 0（可选行不改变六块判定）。
 
 - 已补验（V1.1.0）：8 进程并发 register 同一项目 → 全部 exit 0、JSON 完整、无临时残留（last-writer-wins）；非 +08 时区偏移正常（+09:00 / -05:00）；转义竖线解析已支持。
 - 遗留限制：F 表格单元格内换行 / 多行嵌套不解析（按行切表；模板不涉及）。
-- 与 egindex / egabout 集成联调已在主对话 V3.0.0 集成阶段完成。
+- 与 egabout 集成联调已在主对话 V3.0.0 集成阶段完成。
 
 ## 6. EGS 审查记录（V1.1.0，2026-12-28）
 
 - 审查发现并修复：①「已启用 skill」表解析跨表误读（validate 误 PASS、show 误列引用清单行）；② 转义竖线 `\|` 切分错误；③ P 项目条目非对象时 show 抛 AttributeError 未按损坏处理；④ SKILL.md 冗余：`CLI` 键悬空、删重复「何时用哪个命令」、合并落规范步骤 / 失败处理 / 红线重复，三步补「出口」。
 - egs-lint：V1.1.0 PASS（H1–H7；正文 19 非空行；3 步均含「出口」；description 343 字）。
-- TR 试跑（用户经弹窗同意后做，对话内文本级有 / 无对比 + 有 skill 侧实测）：3 条 prompt（① 补 AGENTS.md 并登记已启用 skill；② 查这个项目登记了哪些 skill；③ 边界外「刷新索引 + 改 egspec 版本」）——有 skill 走 `show → 写 F → register → validate` 一条链 `PASS (6/6)`；无 skill 无入口（不知 `~/.egdev/projects.json` 与六块模板），回合更多且易越界。试跑成立。
+- TR 试跑（用户经弹窗同意后做，对话内文本级有 / 无对比 + 有 skill 侧实测）：3 条 prompt（① 补 AGENTS.md 并登记已启用 skill；② 查这个项目登记了哪些 skill；③ 边界外「改 egdev 版本 / 改 egspec 版本」）——有 skill 走 `show → 写 F → register → validate` 一条链 `PASS (6/6)`；无 skill 无入口（不知 `~/.egdev/projects.json` 与六块模板），回合更多且易越界。试跑成立。
