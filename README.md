@@ -1,6 +1,6 @@
 # egdev
 
-通用项目开发调度 skill（当前版本 V5.0.0，纯调度）：**固定下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall 由 eglink 自己派，egdev 不列。
+通用项目开发调度 skill（当前版本 V5.0.1，纯调度）：**固定下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall 由 eglink 自己派，egdev 不列。
 
 ## 定位与下辖清单
 
@@ -21,7 +21,7 @@
 1. **继承检查**：`egdev check`；调 `egspec show --project <目录>` 拿 `AGENTS.md` 已启用清单，用于第 2 步标「已启用」；`egspec` 失败退化读项目根 `AGENTS.md` 并在汇报注明。
 2. **询问（每次必调，不得跳过）**：`egdev list` 取 7 个可勾选 skill 的名称 / 版本 / 负责面；`interaction_ask` 弹窗列出**全部 7 个可勾选 skill**（已启用标「已启用」；egspec 固定项不列），用户多选本轮要用的 `C`；选项 >4 分多轮全部列完（1–4 题 × 每题 2–4 选项）；不能跳过、不能只正文问；未回复不继续、不改 `AGENTS.md`；`C` 为空停并如实报。
 3. **执行**：对 `C` 内每个 skill 读环境最新 `SKILL.md`，按其自身流程 / CLI 走；多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验；未实测 / 未构建记「待验证 / 遗留」。
-4. **落规范（固定）**：按 egspec 最新流程落 `AGENTS.md`、`egspec register`、`egspec validate`；出口 `validate PASS（全部必填块通过）` 且已登记；FAIL 补块重验，仍 FAIL 如实报。
+4. **落规范（固定）**：按 egspec 最新流程落 `AGENTS.md`（已启用 skill 填 `C`）、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`；出口 `validate PASS（全部必填块通过）` 且已登记；FAIL 补块重验，仍 FAIL 如实报。
 5. **汇报**：`C` 与各自负责面、各 skill 结果、未选 / 未采用项、待验证 / 遗留。
 
 ## 安装
@@ -38,7 +38,7 @@
 
 ```
 .
-├── SKILL.md                  # egdev skill 本体（V5.0.0，纯调度）
+├── SKILL.md                  # egdev skill 本体（V5.0.1，纯调度）
 ├── egdev.py                  # 零依赖 python3 CLI（list / check）
 ├── README.md                 # 本说明
 ├── docs/
@@ -56,7 +56,8 @@
 
 ## 版本
 
-- **V5.0.0**（当前，2026-12-29）：**大改回纯调度 + 固定下辖清单（major）**——下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）；流程 5 步：egspec 继承检查 → 每次必调 interaction_ask 弹窗列全部 7 个可勾选 skill 多选确认 `C` → 按 `C` 内各 skill 最新版自身流程执行（默认可并行子代理）→ 固定走 egspec 落规范 / 登记 / validate → 汇报；新增 `egdev.py` CLI（`egdev list` / `list --json` / `egdev check`）；红线含只调度不内联替代、每次必调 interaction_ask、下辖清单固定这 8 个（eglink 子 skill 不列）、最新版、不写业务代码。
+- **V5.0.1**（当前，2026-12-29）：EGS 审查修补——第 4 步落规范写明 `AGENTS.md` 已启用 skill 填 `C`、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`（补全 CLI 参数，消除歧义）；同步 egspec 文档步骤引用。
+- V5.0.0（2026-12-29）：**大改回纯调度 + 固定下辖清单（major）**——下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）；流程 5 步：egspec 继承检查 → 每次必调 interaction_ask 弹窗列全部 7 个可勾选 skill 多选确认 `C` → 按 `C` 内各 skill 最新版自身流程执行（默认可并行子代理）→ 固定走 egspec 落规范 / 登记 / validate → 汇报；新增 `egdev.py` CLI（`egdev list` / `list --json` / `egdev check`）；红线含只调度不内联替代、每次必调 interaction_ask、下辖清单固定这 8 个（eglink 子 skill 不列）、最新版、不写业务代码。
 - V4.0.0（2026-12-29）：移除索引子项目（major）——删掉旧索引 skill / CLI / 数据；流程 8 步；候选来源改环境 skill 清单；键删 `I`；数据只写 `~/.egdev/projects.json`、`AGENTS.md` 与 `D`。
 - V3.5.0：纯 review 问题全改——ASK 容量（多轮列全候选）、流程 9 步（偏差审计前移）、红线 5 明确数据边界、触发词改带语境、去重、无增量候选固定为已启用清单确认；`validate PASS（全部必填块通过）`；F 约定写 `开发文档：<D 路径>`。
 - V3.4.1：明确子项目边界（当时两个）。

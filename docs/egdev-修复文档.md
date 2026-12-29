@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V5.0.0）
+# egdev 修复文档（V1.1.1 → V5.0.1）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V5.0.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单）
+- 当前版本：V5.0.1（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -405,3 +405,17 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 821 字，H4 程序化配套 1 项 `egdev.py`，5 步均含出口，6063 B，sha256 `4671fb3b8d98`）；完整 EGS 审查通过；`egdev list` / `list --json` / `check` 实测通过（`OK (7 selectable + 1 fixed)` exit 0）。
 - 状态：已落地（V5.0.0）。
+
+---
+
+## 16. V5.0.1 EGS 审查修补记录（patch）
+
+> 触发：对 egdev V5.0.0 走完整 EGS 审查（2026-12-29）。
+
+| # | V5.0.0 问题 | V5.0.1 处理 | 落点 |
+|---|---|---|---|
+| AB1 | 第 4 步落规范只写「落 `AGENTS.md`、`egspec register`、`egspec validate`」，未写 `AGENTS.md` 已启用 skill 取 `C`，也未写 `register` / `validate` 的 `--project` / `--skills <C>` 参数（L2 只读 SKILL 无法确定登记内容） | 第 4 步改为「落 `AGENTS.md`（已启用 skill 填 `C`）、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`」 | 流程 4、README、开发文档 §3 |
+| AB2 | egspec 开发文档仍写「第 7 步落规范」（V5 流程落规范为第 4 步） | egspec 文档改为「第 1 步继承检查」与第 4 步固定「落规范」 | `egspec/docs/egspec-开发文档.md` §1.1 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查其余项（DUTY / FM / 三律 / 键 / ASK / 红线 / 触发判定 / 与 egs 无冲突）通过；`egdev list` / `check` 实测通过。
+- 状态：已落地（V5.0.1）。

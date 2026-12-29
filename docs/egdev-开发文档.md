@@ -1,7 +1,7 @@
-# egdev V5.0.0 开发文档（纯调度 + 固定下辖清单）
+# egdev V5.0.1 开发文档（纯调度 + 固定下辖清单）
 
-- 版本：V5.0.0（纯调度；固定下辖 8 个 = 7 个可勾选 + 固定项 egspec；每次执行必调 interaction_ask 列全部 7 个可勾选 skill；流程 5 步）
-- 日期：2026-12-29（V5.0.0 major：大改回 eglink 式纯调度 + 固定下辖管理清单）
+- 版本：V5.0.1（纯调度；固定下辖 8 个 = 7 个可勾选 + 固定项 egspec；每次执行必调 interaction_ask 列全部 7 个可勾选 skill；流程 5 步）
+- 日期：2026-12-29（V5.0.0 major 大改；V5.0.1 EGS 审查修补）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 程序化配套：`.user_skills/egdev/egdev.py`（零依赖 python3；`~/.local/bin/egdev` 符号链接）
 - 全局数据目录：`~/.egdev/projects.json`（归 egspec）
@@ -42,7 +42,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 1. **继承检查**：`egdev check`（缺任何下辖 skill / CLI → 报缺并停）；调 `egspec show --project <项目目录>` 拿 `AGENTS.md` 已启用清单，用于第 2 步标「已启用」；`egspec` 失败 → 退化读项目根 `AGENTS.md` 并在汇报注明。出口：已启用清单已得 → 第 2 步。
 2. **询问**（每次必调，不得跳过）：`egdev list` 取 7 个可勾选 skill 的名称 + 版本 + 负责面；`interaction_ask` 弹窗列出**全部 7 个可勾选 skill**（旧项目已启用标「已启用」；egspec 固定项不列），用户多选本轮要用的 `C`；守 `ASK`；未回复不继续、不改 `AGENTS.md`。出口：`C` 已确定 → 第 3 步；`C` 为空 → 停并如实报。
 3. **执行**：对 `C` 内每个 skill 读环境最新 `SKILL.md`，按其自身流程 / CLI 走（不抄内容）；多 skill / 可拆模块默认可并行子代理（每组只跑自己负责的 skill），主代理汇总并集成校验；未实测 / 未构建记「待验证 / 遗留」。出口：`C` 内各 skill 按其流程完成 → 第 4 步。
-4. **落规范（固定）**：按 egspec 最新流程落 `AGENTS.md`、`egspec register`、`egspec validate`。出口：`validate PASS（全部必填块通过）` 且已登记 → 第 5 步；FAIL 按缺块补齐重验，仍 FAIL 如实报 → 仍进第 5 步。
+4. **落规范（固定）**：按 egspec 最新流程落 `AGENTS.md`（已启用 skill 填 `C`）、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`。出口：`validate PASS（全部必填块通过）` 且已登记 → 第 5 步；FAIL 按缺块补齐重验，仍 FAIL 如实报 → 仍进第 5 步。
 5. **汇报**：`C` 与各自负责面、各 skill 结果、未选 / 未采用项、待验证 / 遗留。出口：完成。
 
 ### 3.1 失败去向
@@ -81,6 +81,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | V3.0.0–V4.0.0 | 2026-12-28/29 | 拆分纯调度 → 选型开放 → 立开发文档 → 触发词扩展 → 每次必调 interaction_ask → 继承 skill 上弹窗 → 子项目边界 → 纯 review 问题全改 → 移除索引子项目（详见 `docs/egdev-修复文档.md` 与 git 历史） |
+| V5.0.1 | 2026-12-29 | **EGS 审查修补（patch）**：第 4 步落规范写明 `AGENTS.md` 已启用 skill 填 `C` 与 `egspec register` / `egspec validate` 的 `--project <项目目录> --skills <C>` 参数，消除执行歧义；同步 egspec 开发文档中「第 7 步落规范」→「第 4 步固定落规范」 |
 | V5.0.0 | 2026-12-29 | **大改回纯调度 + 固定下辖清单（major）**：① 下辖 8 个 = 7 可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行，不参与勾选）；eglink 子 skill 不列；② 流程 5 步（egspec 继承检查 → 必调 interaction_ask 列全部 7 个可勾选 skill 得多选 `C` → 按 `C` 内各 skill 最新版自身流程执行 / 默认可并行子代理 / 集成校验 → 固定走 egspec 落规范 / 登记 / validate → 汇报）；③ 新增 `egdev.py` CLI：`egdev list`、`egdev list --json`、`egdev check`；④ description / 键 / ASK / 红线全部按纯调度重写（删 `I` / `F` / `D` / 偏差审计等上一版残留）；⑤ 始终用环境最新版，不写死版本号 |
 
 ## 8. 审查与验证（V5.0.0，2026-12-29）
@@ -89,3 +90,10 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 - 版本判定：重写为纯调度 + 固定下辖清单 + 新增 CLI → major（5.0.0）。
 - 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过。
 - CLI 实测：`egdev list` 8 行（7 selectable + 1 fixed）；`egdev list --json` 合法 JSON；`egdev check` exit 0 `OK (7 selectable + 1 fixed)`。
+
+## 9. V5.0.1 审查与验证（2026-12-29）
+
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：egdev V5.0.1 PASS（H1–H7；description 821 字；5 步均含出口；H4 程序化配套 1 项 `egdev.py`）。
+- 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过；唯一发现为落规范步缺 `register` 参数与 `AGENTS.md` 已启用 skill 来源，已修补；另同步 egspec 文档步骤编号引用。
+- 版本判定：补全既有流程的 CLI 参数与来源，无新能力 → patch（5.0.1）。
+- CLI 复测：`egdev list` 8 行（7 selectable + 1 fixed）；`egdev check` exit 0 `OK (7 selectable + 1 fixed)`；`egdev list --json` 合法。
