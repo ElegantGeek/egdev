@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V5.0.1）
+# egdev 修复文档（V1.1.1 → V5.0.2）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V5.0.1（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补）
+- 当前版本：V5.0.2（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -419,3 +419,18 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查其余项（DUTY / FM / 三律 / 键 / ASK / 红线 / 触发判定 / 与 egs 无冲突）通过；`egdev list` / `check` 实测通过。
 - 状态：已落地（V5.0.1）。
+
+---
+
+## 17. V5.0.2 同步 eglink 下辖 mcp-link 记录（patch）
+
+> 触发：用户通知（2026-12-29）——eglink V3.6.2 下辖从 4 个变为 5 个，新增 `mcp-link`（MCP 接入 / 配置 / 客户端配置 / 端口校验与端口档案）。
+
+| # | V5.0.1 现状 | V5.0.2 处理 | 落点 |
+|---|---|---|---|
+| AC1 | egdev 的 eglink 子 skill 清单只有 easytier-mesh / adbd / mmcp / eginstall（description、职责段、红线） | 三处补 `mcp-link` → 「easytier-mesh / adbd / mmcp / eginstall / mcp-link」，仍由 eglink 自己派、egdev 不列这五个 | SKILL.md description / 职责段 / 红线 |
+| AC2 | eglink 负责面「连接设备 / 装 APK（子 skill 由它自己派）」 | 改为「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」 | SKILL.md 键节、egdev.py `SKILLS` role |
+| AC3 | README / 开发文档沿用 4 个旧清单 | 同步更新为 5 个 + 新负责面 + V5.0.2 版本历史与审查记录 | README、开发文档 §1/§5/§7/§10 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查通过；`egdev list` role 更新；`egdev check` exit 0；eglink 本体未改动。
+- 状态：已落地（V5.0.2）。

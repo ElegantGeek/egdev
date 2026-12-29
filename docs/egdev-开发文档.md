@@ -1,7 +1,7 @@
-# egdev V5.0.1 开发文档（纯调度 + 固定下辖清单）
+# egdev V5.0.2 开发文档（纯调度 + 固定下辖清单）
 
-- 版本：V5.0.1（纯调度；固定下辖 8 个 = 7 个可勾选 + 固定项 egspec；每次执行必调 interaction_ask 列全部 7 个可勾选 skill；流程 5 步）
-- 日期：2026-12-29（V5.0.0 major 大改；V5.0.1 EGS 审查修补）
+- 版本：V5.0.2（纯调度；固定下辖 8 个 = 7 个可勾选 + 固定项 egspec；每次执行必调 interaction_ask 列全部 7 个可勾选 skill；流程 5 步）
+- 日期：2026-12-29（V5.0.0 major 大改；V5.0.1 EGS 审查修补；V5.0.2 同步 eglink 下辖 mcp-link）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 程序化配套：`.user_skills/egdev/egdev.py`（零依赖 python3；`~/.local/bin/egdev` 符号链接）
 - 全局数据目录：`~/.egdev/projects.json`（归 egspec）
@@ -19,7 +19,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 | selectable | `egk` | 后台保活 SDK 对接 | 无 |
 | selectable | `egr` | 发布流程 GitHub Release | `egr` |
 | selectable | `egabout` | 关于页引用清单 | `egabout` |
-| selectable | `eglink` | 连接设备 / 装 APK（其下 easytier-mesh / adbd / mmcp / eginstall 由 eglink 自己派，egdev 不列） | 无（读最新 `SKILL.md`） |
+| selectable | `eglink` | 连接设备 / 装 APK / MCP 接入配置（其下 easytier-mesh / adbd / mmcp / eginstall / mcp-link 由 eglink 自己派，egdev 不列） | 无（读最新 `SKILL.md`） |
 | fixed | `egspec` | 项目规范 `AGENTS.md` + `~/.egdev/projects.json` 登记 | `egspec`（show / register / validate） |
 
 - `egspec` 是**固定项**：每次执行必经（第 1 步继承检查、第 4 步落规范 / 登记 / validate），不参与勾选、不进弹窗选项。
@@ -68,7 +68,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 
 1. 只调度不内联替代：按 `C` 内每个 skill 自身最新版流程 / CLI 执行；缺失（`egdev check` exit 1）→ 报缺并停，不手写替代。
 2. 每次执行必调 `interaction_ask`，跳过或只正文问即违规；用户未回复不继续、不改 `AGENTS.md`。
-3. 下辖清单固定这 8 个（7 可勾选 + 固定 egspec）；eglink 下子 skill（easytier-mesh / adbd / mmcp / eginstall）不列、走 eglink；不自判候选清单。
+3. 下辖清单固定这 8 个（7 可勾选 + 固定 egspec）；eglink 下子 skill（easytier-mesh / adbd / mmcp / eginstall / mcp-link）不列、走 eglink；不自判候选清单。
 4. 始终用各 skill 环境最新版，不写死版本号。
 5. 不写业务代码；项目数据由各自 CLI 写入（egspec 写 `AGENTS.md` 与 `~/.egdev/projects.json`），egdev 自身不写项目数据。
 
@@ -81,6 +81,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | V3.0.0–V4.0.0 | 2026-12-28/29 | 拆分纯调度 → 选型开放 → 立开发文档 → 触发词扩展 → 每次必调 interaction_ask → 继承 skill 上弹窗 → 子项目边界 → 纯 review 问题全改 → 移除索引子项目（详见 `docs/egdev-修复文档.md` 与 git 历史） |
+| V5.0.2 | 2026-12-29 | **同步 eglink V3.6.2（patch）**：eglink 下辖子 skill 增补 `mcp-link`（easytier-mesh / adbd / mmcp / eginstall / mcp-link，均由 eglink 自己派，egdev 不列）；eglink 负责面改「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」；description / 职责段 / 键 / 红线 / README 同步 |
 | V5.0.1 | 2026-12-29 | **EGS 审查修补（patch）**：第 4 步落规范写明 `AGENTS.md` 已启用 skill 填 `C` 与 `egspec register` / `egspec validate` 的 `--project <项目目录> --skills <C>` 参数，消除执行歧义；同步 egspec 开发文档中「第 7 步落规范」→「第 4 步固定落规范」 |
 | V5.0.0 | 2026-12-29 | **大改回纯调度 + 固定下辖清单（major）**：① 下辖 8 个 = 7 可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行，不参与勾选）；eglink 子 skill 不列；② 流程 5 步（egspec 继承检查 → 必调 interaction_ask 列全部 7 个可勾选 skill 得多选 `C` → 按 `C` 内各 skill 最新版自身流程执行 / 默认可并行子代理 / 集成校验 → 固定走 egspec 落规范 / 登记 / validate → 汇报）；③ 新增 `egdev.py` CLI：`egdev list`、`egdev list --json`、`egdev check`；④ description / 键 / ASK / 红线全部按纯调度重写（删 `I` / `F` / `D` / 偏差审计等上一版残留）；⑤ 始终用环境最新版，不写死版本号 |
 
@@ -97,3 +98,10 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 - 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过；唯一发现为落规范步缺 `register` 参数与 `AGENTS.md` 已启用 skill 来源，已修补；另同步 egspec 文档步骤编号引用。
 - 版本判定：补全既有流程的 CLI 参数与来源，无新能力 → patch（5.0.1）。
 - CLI 复测：`egdev list` 8 行（7 selectable + 1 fixed）；`egdev check` exit 0 `OK (7 selectable + 1 fixed)`；`egdev list --json` 合法。
+
+## 10. V5.0.2 审查与验证（2026-12-29）
+
+- 改动：对齐 eglink V3.6.2 下辖第五个 skill `mcp-link`（MCP 接入 / 配置 / 客户端配置 / 端口校验与端口档案）——egdev 的 description / 职责段 / 键 / 红线中 eglink 子 skill 清单补 `mcp-link`，eglink 负责面更新为「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」，同步 `egdev.py` 与 README；eglink 本体未改。
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：egdev V5.0.2 PASS（H1–H7；5 步均含出口；H4 程序化配套 1 项 `egdev.py`）。
+- 版本判定：对接描述同步，无行为变化 → patch（5.0.2）。
+- CLI：`egdev list` 的 eglink role 已更新；`egdev check` 仍 `OK (7 selectable + 1 fixed)` exit 0。
