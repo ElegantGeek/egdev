@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V5.1.0）
+# egdev 修复文档（V1.1.1 → V5.2.0）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V5.1.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link，V5.1.0 下辖扩容 egmc / egw）
+- 当前版本：V5.2.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link，V5.1.0 下辖扩容 egmc / egw，V5.2.0 固定项扩为 3 个 + 新增 egwc）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -449,3 +449,20 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查通过；`egdev list` 10 行、`egdev check` exit 0。
 - 状态：已落地（V5.1.0）。
+
+---
+
+## 19. V5.2.0 固定项扩为 3 个 + 新增 egwc 记录（minor）
+
+> 触发：用户新指令（2026-12-30）——egabout 与 eglc 改为固定项（同 egspec）；新增 egwc 接入下辖清单。
+
+| # | V5.1.0 现状 | V5.2.0 处理 | 落点 |
+|---|---|---|---|
+| AE1 | 固定项只有 egspec；egabout、eglc 为可勾选 | 固定项扩为 3 个：egspec、egabout、eglc（每次执行、不参与勾选、不进 interaction_ask 选项）；可勾选缩为 8 个：egui、egm、egmc、egk、egw、egwc、egr、eglink；总计 11 个 | description、职责段、键、流程、ASK、红线 |
+| AE2 | 无 egwc skill 安装与条目 | 复制 `/home/user/EGWC/skills/egwc/SKILL.md`（V1.0.0）到 `.user_skills/egwc/SKILL.md`（逐字节一致）；`egdev.py` 增 `("selectable","egwc","egwc","WebDAV 客户端 SDK 接入 / 使用")` | `.user_skills/egwc/`、egdev.py |
+| AE3 | egdev.py：egabout selectable、eglc selectable；check 输出 9+1 | egabout / eglc 改 kind="fixed"（与 egspec 单列）；check 动态输出 `OK (8 selectable + 3 fixed)`；`list` 11 行 | egdev.py |
+| AE4 | 流程仅 egabout/eglc 在可勾选、C 为空停 | 流程写明固定项位置：egspec 第 1 步继承检查 + 第 4 步落规范（已启用 skill 填 C + 固定项）；egabout 与 eglc 第 3 步固定执行（按各自最新 SKILL.md 流程）；`C` 可为空（固定项仍执行）；弹窗只列 8 个可勾选 | 流程 1–5、ASK |
+| AE5 | README / 开发文档 / 修复文档写 10 个 / 9 可勾选 | 全部改 11 个 / 8 可勾选 + 3 固定，补 V5.2.0 版本历史与 §12 审查记录 | README、开发文档、修复文档 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 905 字，6903 B，sha256 `4319ad5358c1`）；完整 EGS 审查通过；`egdev list` 11 行、`egdev check` exit 0。
+- 状态：已落地（V5.2.0）。
