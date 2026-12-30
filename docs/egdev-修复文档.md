@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V5.2.0）
+# egdev 修复文档（V1.1.1 → V5.2.1）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V5.2.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link，V5.1.0 下辖扩容 egmc / egw，V5.2.0 固定项扩为 3 个 + 新增 egwc）
+- 当前版本：V5.2.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link，V5.1.0 下辖扩容 egmc / egw，V5.2.0 固定项扩为 3 个 + 新增 egwc，V5.2.1 旧表述修补 + egm CLI 声明 egmctl）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -466,3 +466,23 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 905 字，6903 B，sha256 `4319ad5358c1`）；完整 EGS 审查通过；`egdev list` 11 行、`egdev check` exit 0。
 - 状态：已落地（V5.2.0）。
+
+---
+
+## 20. V5.2.1 旧表述修补 + egm CLI 声明记录（patch）
+
+> 触发：用户确认（2026-12-30）——把 review 出的 6 处旧表述 + egm CLI 声明一起修掉。
+
+| # | 问题 | V5.2.1 处理 | 落点 |
+|---|---|---|---|
+| AF1 | 键 `C` 仍写「不含固定项 egspec」 | 改「不含固定项 egspec / egabout / eglc」，补齐三个固定项 | SKILL.md 键 C |
+| AF2 | 键 `CLI` 仍写「固定项 egspec 单列标 fixed」 | 改「固定项 3 个（egspec / egabout / eglc）标 fixed」 | SKILL.md 键 CLI |
+| AF3 | `egdev.py` list help 仍是「7 个可勾选 + 固定 egspec」；egm cli 为 None | help 改「列出 8 个可勾选 + 3 固定项的名称 / 版本 / 负责面 / 安装状态」；egm cli 改 `egmctl` → `egdev list` 显示 `egmctl:ok`；`egdev check` 仍 `OK (8 selectable + 3 fixed)` | egdev.py |
+| AF4 | 开发文档标题 V5.2.0、版本行仍停在 V5.1.0（10 个 = 9 可勾选 + egspec、7 个可勾选）；§1 表 egm CLI 为「无」 | 标题升 V5.2.1；版本行改 V5.2.1（11 个 = 8 可勾选 + 3 固定 egspec / egabout / eglc、8 个可勾选 skill、5 步）；§1 表 egm CLI 填 `egmctl` | docs/egdev-开发文档.md |
+| AF5 | README 目录注释仍写「V5.0.0 架构」「含 V5.0.0 大改」 | 更新为 V5.2.1 表述；SKILL.md 行同步 V5.2.1 | README.md |
+| AF6 | README 安装节第 2 条只列 3 个 CLI | 补齐 egdev.py 声明的 CLI 清单：`egspec`、`egabout`、`egr`、`egmc`、`egwc`、`egmctl` | README.md |
+| AF7 | 版本与记录 | description `V5.2.1` 与 metadata.version `5.2.1` 同步；README / 开发文档版本历史（§7）与 §13 审查记录、修复文档 §20 新增 V5.2.1 | SKILL.md、README、开发文档、修复文档 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS（description 905 字，6941 B，sha256 `de71aa33fffc`）；完整 EGS 审查通过。
+- 版本判定：旧表述与 CLI 声明修补，无行为变化 → patch（5.2.1）。
+- 状态：已落地（V5.2.1）。

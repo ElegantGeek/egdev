@@ -1,8 +1,8 @@
 ---
 name: egdev
-description: "V5.2.0 · 通用项目开发调度（不限平台，纯调度：只按下辖 skill 清单依次调各自 CLI / 流程，不写业务代码、不抄下辖 skill 内容；固定下辖 11 个 = 8 个可勾选 egui / egm / egmc / egk / egw / egwc / egr / eglink（eglink 自己再派 easytier-mesh / adbd / mmcp / eginstall / mcp-link，egdev 不列）+ 固定项 3 个 egspec / egabout / eglc（每次执行，不参与勾选））：接开发 / 修改项目类请求时——egspec 继承检查（egspec show 拿 AGENTS.md 已启用清单）→ 每次必调 interaction_ask 弹窗只列 8 个可勾选 skill 由用户多选本轮要用的 `C`（旧项目已启用标「已启用」；选项 >4 分多轮全部列完）→ 按 `C` 内各 skill 最新版 SKILL.md 自身流程执行（多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验）→ 固定项每次执行（egspec 落规范 / 登记 / validate；egabout 关于页引用清单；eglc 日志接入，各按最新 SKILL.md 流程走）→ 汇报。始终用各 skill 环境最新版，不写死版本号。触发词：开发项目、开发功能、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构项目、优化代码、迭代项目、升级改造、维护项目、继续做项目、接着做项目、开发规范、开发规格、egdev、开新项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型，以及任何项目 / 功能 / 代码的开发、修改、维护请求。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
+description: "V5.2.1 · 通用项目开发调度（不限平台，纯调度：只按下辖 skill 清单依次调各自 CLI / 流程，不写业务代码、不抄下辖 skill 内容；固定下辖 11 个 = 8 个可勾选 egui / egm / egmc / egk / egw / egwc / egr / eglink（eglink 自己再派 easytier-mesh / adbd / mmcp / eginstall / mcp-link，egdev 不列）+ 固定项 3 个 egspec / egabout / eglc（每次执行，不参与勾选））：接开发 / 修改项目类请求时——egspec 继承检查（egspec show 拿 AGENTS.md 已启用清单）→ 每次必调 interaction_ask 弹窗只列 8 个可勾选 skill 由用户多选本轮要用的 `C`（旧项目已启用标「已启用」；选项 >4 分多轮全部列完）→ 按 `C` 内各 skill 最新版 SKILL.md 自身流程执行（多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验）→ 固定项每次执行（egspec 落规范 / 登记 / validate；egabout 关于页引用清单；eglc 日志接入，各按最新 SKILL.md 流程走）→ 汇报。始终用各 skill 环境最新版，不写死版本号。触发词：开发项目、开发功能、写代码、改代码、改项目、改功能、加功能、新增功能、修 bug、修问题、重构项目、优化代码、迭代项目、升级改造、维护项目、继续做项目、接着做项目、开发规范、开发规格、egdev、开新项目、统一规范的 skill、引用这个 skill 开发、项目开发规范、选型，以及任何项目 / 功能 / 代码的开发、修改、维护请求。仅当要开发、修改、维护项目 / 功能 / 代码或首次建立项目开发规范时使用；不用于 skill 本身的创建 / 改造 / 审查（走 egs）、只读写 AGENTS.md 或登记（走 egspec）、只核对关于页（走 egabout）、封装 / 打包发布（走 egr）、直接执行业务 skill。"
 metadata:
-  version: "5.2.0"
+  version: "5.2.1"
   category: "workflow"
   tags: "egdev, devspec, workflow, project, scaffold, dispatch"
   owner: "ElegantGeek"
@@ -15,8 +15,8 @@ metadata:
 ## 键
 
 - 下辖清单 = 8 个可勾选：egui（UI 组件 SDK 接入 / 使用）、egm（MCP 服务端 SDK 接入 / 配置）、egmc（MCP 客户端 SDK 对接）、egk（后台保活 SDK 对接）、egw（WebDAV 服务端 SDK 接入 / 使用）、egwc（WebDAV 客户端 SDK 接入 / 使用）、egr（发布流程 GitHub Release）、eglink（连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派））；固定项 3 个（每次执行，不参与勾选）：egspec（项目规范 `AGENTS.md` + `~/.egdev/projects.json` 登记）、egabout（关于页引用清单）、eglc（日志 SDK 接入 / 使用）
-- `C` = 本轮 interaction_ask 弹窗勾选确认的可勾选 skill 集合（不含固定项 egspec）
-- `CLI` = `egdev`（`~/.local/bin/egdev` → 同目录 `egdev.py`，零依赖 python3）：`egdev list`（列 11 个下辖 skill 的名称 / 版本 / 负责面 / 是否已安装 / CLI 是否可用，固定项 egspec 单列标 fixed）、`egdev list --json`、`egdev check`（缺任一 skill 或 CLI → 报缺 exit 1，齐全 → exit 0）；退出码 0 成功 / 1 缺失 / 2 用法错误
+- `C` = 本轮 interaction_ask 弹窗勾选确认的可勾选 skill 集合（不含固定项 egspec / egabout / eglc）
+- `CLI` = `egdev`（`~/.local/bin/egdev` → 同目录 `egdev.py`，零依赖 python3）：`egdev list`（列 11 个下辖 skill 的名称 / 版本 / 负责面 / 是否已安装 / CLI 是否可用，固定项 3 个（egspec / egabout / eglc）标 fixed）、`egdev list --json`、`egdev check`（缺任一 skill 或 CLI → 报缺 exit 1，齐全 → exit 0）；退出码 0 成功 / 1 缺失 / 2 用法错误
 - `ASK` = interaction_ask 的硬限制（见下节）
 
 ## 流程

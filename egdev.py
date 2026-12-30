@@ -11,7 +11,7 @@ from pathlib import Path
 # kind, name, CLI（None 表示流程型 skill 无 CLI）, 负责面
 SKILLS = [
     ("selectable", "egui", None, "UI 组件 SDK 接入 / 使用"),
-    ("selectable", "egm", None, "MCP 服务端 SDK 接入 / 配置"),
+    ("selectable", "egm", "egmctl", "MCP 服务端 SDK 接入 / 配置"),
     ("selectable", "egmc", "egmc", "MCP 客户端 SDK 对接"),
     ("selectable", "egk", None, "后台保活 SDK 对接"),
     ("selectable", "egw", None, "WebDAV 服务端 SDK 接入 / 使用"),
@@ -121,7 +121,7 @@ def cmd_check(args):
 def main():
     p = argparse.ArgumentParser(prog="egdev", description="egdev 下辖 skill 清单与依赖检查")
     sub = p.add_subparsers(dest="cmd")
-    pl = sub.add_parser("list", help="列出 7 个可勾选 + 固定 egspec 的名称 / 版本 / 负责面 / 安装状态")
+    pl = sub.add_parser("list", help="列出 8 个可勾选 + 3 固定项的名称 / 版本 / 负责面 / 安装状态")
     pl.add_argument("--json", action="store_true", help="JSON 输出")
     pl.set_defaults(func=cmd_list)
     pc = sub.add_parser("check", help="检查下辖 skill 与 CLI 是否齐全（缺了 exit 1）")

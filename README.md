@@ -1,10 +1,10 @@
 # egdev
 
-通用项目开发调度 skill（当前版本 V5.2.0，纯调度）：**固定下辖 11 个 skill = 8 个可勾选（egui / egm / egmc / egk / egw / egwc / egr / eglink）+ 3 个固定项（egspec / egabout / eglc，每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall / mcp-link 由 eglink 自己派，egdev 不列。
+通用项目开发调度 skill（当前版本 V5.2.1，纯调度）：**固定下辖 11 个 skill = 8 个可勾选（egui / egm / egmc / egk / egw / egwc / egr / eglink）+ 3 个固定项（egspec / egabout / eglc，每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall / mcp-link 由 eglink 自己派，egdev 不列。
 
 ## 定位与下辖清单
 
-- **可勾选（8）**：`egui`（UI 组件 SDK 接入 / 使用）、`egm`（MCP 服务端 SDK 接入 / 配置）、`egmc`（MCP 客户端 SDK 对接，CLI `egmc`）、`egk`（后台保活 SDK 对接）、`egw`（WebDAV 服务端 SDK 接入 / 使用）、`egwc`（WebDAV 客户端 SDK 接入 / 使用，CLI `egwc`）、`egr`（发布流程 GitHub Release，CLI `egr`）、`eglink`（连接设备 / 装 APK / MCP 接入配置，其子 skill easytier-mesh / adbd / mmcp / eginstall / mcp-link 由它自己派）。
+- **可勾选（8）**：`egui`（UI 组件 SDK 接入 / 使用）、`egm`（MCP 服务端 SDK 接入 / 配置，CLI `egmctl`）、`egmc`（MCP 客户端 SDK 对接，CLI `egmc`）、`egk`（后台保活 SDK 对接）、`egw`（WebDAV 服务端 SDK 接入 / 使用）、`egwc`（WebDAV 客户端 SDK 接入 / 使用，CLI `egwc`）、`egr`（发布流程 GitHub Release，CLI `egr`）、`eglink`（连接设备 / 装 APK / MCP 接入配置，其子 skill easytier-mesh / adbd / mmcp / eginstall / mcp-link 由它自己派）。
 - **固定项（3）**：`egspec`（项目规范 `AGENTS.md` + `~/.egdev/projects.json` 登记，CLI `egspec`；第 1 步继承检查 + 第 4 步落规范 / 登记 / validate）、`egabout`（关于页引用清单，CLI `egabout`；第 3 步固定执行）、`eglc`（日志 SDK 接入 / 使用；第 3 步固定执行）——每次执行、不参与勾选、不进弹窗。
 - 始终用各 skill 环境最新版，不写死版本号。
 
@@ -27,7 +27,7 @@
 ## 安装
 
 1. `SKILL.md` + `egdev.py` 放 `.user_skills/egdev/`；`~/.local/bin/egdev` 指向 `egdev.py`（符号链接或可执行副本）。
-2. 复用各下辖 skill 自带 CLI：`egspec`（show / register / validate）、`egabout`（scan / check / list）、`egr`（发布流程 CLI）。
+2. 复用各下辖 skill 自带 CLI（即 `egdev.py` 声明的 CLI 清单）：`egspec`（show / register / validate）、`egabout`（scan / check / list）、`egr`（发布流程 CLI）、`egmc`、`egwc`、`egmctl`。
 
 ## 使用
 
@@ -38,12 +38,12 @@
 
 ```
 .
-├── SKILL.md                  # egdev skill 本体（V5.2.0，纯调度）
+├── SKILL.md                  # egdev skill 本体（V5.2.1，纯调度）
 ├── egdev.py                  # 零依赖 python3 CLI（list / check）
 ├── README.md                 # 本说明
 ├── docs/
-│   ├── egdev-开发文档.md      # V5.0.0 架构、5 步调度、下辖清单、CLI 契约、版本历史
-│   └── egdev-修复文档.md      # 复盘问题与修复记录（含 V5.0.0 大改）
+│   ├── egdev-开发文档.md      # V5.2.1 架构、5 步调度、下辖清单、CLI 契约、版本历史
+│   └── egdev-修复文档.md      # 复盘问题与修复记录（含 V5.2.1 记录）
 ├── egspec/                   # 固定子项目 egspec（V1.1.2）
 │   ├── SKILL.md
 │   ├── egspec.py
@@ -56,7 +56,8 @@
 
 ## 版本
 
-- **V5.2.0**（当前，2026-12-30）：**固定项扩为 3 个 + 新增 egwc（minor）**——下辖 11 个 = 8 可勾选（egui / egm / egmc / egk / egw / egwc / egr / eglink）+ 3 固定项（egspec / egabout / eglc，每次执行、不参与勾选、不进弹窗）；egabout、eglc 改为 fixed（同 egspec）；新增 `egwc`（WebDAV 客户端 SDK 接入 / 使用，CLI `egwc`，已安装到 `.user_skills/egwc/`）；`egdev check` 输出 `OK (8 selectable + 3 fixed)`；description / 职责段 / 键 / 流程 / ASK / 红线同步。
+- **V5.2.1**（当前，2026-12-30）：**旧表述修补 + egm CLI 声明（patch）**——SKILL.md 键 `C` 不含固定项补齐 egspec / egabout / eglc；键 `CLI` 改固定项 3 个标 fixed；`egdev.py` `list` help 改「列出 8 个可勾选 + 3 固定项的名称 / 版本 / 负责面 / 安装状态」；egm cli 由 none 改 `egmctl`（`egdev list` 显示 `egmctl:ok`）；开发文档标题 / 版本行 / §1 表同步，README 目录注释更新、安装节补齐 CLI 清单（`egspec`、`egabout`、`egr`、`egmc`、`egwc`、`egmctl`）；`egdev check` 仍 `OK (8 selectable + 3 fixed)`。
+- V5.2.0（2026-12-30）：**固定项扩为 3 个 + 新增 egwc（minor）**——下辖 11 个 = 8 可勾选（egui / egm / egmc / egk / egw / egwc / egr / eglink）+ 3 固定项（egspec / egabout / eglc，每次执行、不参与勾选、不进弹窗）；egabout、eglc 改为 fixed（同 egspec）；新增 `egwc`（WebDAV 客户端 SDK 接入 / 使用，CLI `egwc`，已安装到 `.user_skills/egwc/`）；`egdev check` 输出 `OK (8 selectable + 3 fixed)`；description / 职责段 / 键 / 流程 / ASK / 红线同步。
 - V5.1.0（2026-12-30）：**下辖清单扩容（minor）**——新增可勾选 skill `egmc`（MCP 客户端 SDK 对接，CLI `egmc`）与 `egw`（WebDAV 服务端 SDK 接入 / 使用），下辖 8 → 10 个 = 9 个可勾选（egui / eglc / egm / egmc / egk / egw / egr / egabout / eglink）+ 固定项 egspec；`egdev.py` 增两条、`egdev check` 数量动态计算；description / 职责段 / 键 / ASK / 红线同步为 9 可勾选 / 10 下辖（eglink 子 skill 仍不列）。
 - V5.0.2（2026-12-29）：同步 eglink V3.6.2——eglink 下辖子 skill 增补 `mcp-link`（共 easytier-mesh / adbd / mmcp / eginstall / mcp-link，由 eglink 自己派，egdev 不列）；eglink 负责面改「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」；SKILL / egdev.py / README / docs 同步。
 - V5.0.1（2026-12-29）：EGS 审查修补——第 4 步落规范写明 `AGENTS.md` 已启用 skill 填 `C`、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`（补全 CLI 参数，消除歧义）；同步 egspec 文档步骤引用。

@@ -1,7 +1,7 @@
-# egdev V5.2.0 开发文档（纯调度 + 固定下辖清单）
+# egdev V5.2.1 开发文档（纯调度 + 固定下辖清单）
 
-- 版本：V5.1.0（纯调度；固定下辖 10 个 = 9 个可勾选 + 固定项 egspec；每次执行必调 interaction_ask 列全部 7 个可勾选 skill；流程 5 步）
-- 日期：2026-12-30（V5.2.0 固定项扩为 egabout / eglc + 新增 egwc）
+- 版本：V5.2.1（纯调度；固定下辖 11 个 = 8 个可勾选 + 3 个固定项 egspec / egabout / eglc，固定项每次执行、不参与勾选、不进弹窗；每次执行必调 interaction_ask 列全部 8 个可勾选 skill；流程 5 步）
+- 日期：2026-12-30（V5.2.0 固定项扩为 egabout / eglc + 新增 egwc；V5.2.1 旧表述修补 + egm CLI 声明 egmctl）
 - 技能文件：`.user_skills/egdev/SKILL.md`
 - 程序化配套：`.user_skills/egdev/egdev.py`（零依赖 python3；`~/.local/bin/egdev` 符号链接）
 - 全局数据目录：`~/.egdev/projects.json`（归 egspec）
@@ -14,7 +14,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 | kind | skill | 负责面 | CLI |
 |---|---|---|---|
 | selectable | `egui` | UI 组件 SDK 接入 / 使用 | 无（流程型，读最新 `SKILL.md`） |
-| selectable | `egm` | MCP 服务端 SDK 接入 / 配置 | 无 |
+| selectable | `egm` | MCP 服务端 SDK 接入 / 配置 | `egmctl` |
 | selectable | `egmc` | MCP 客户端 SDK 对接 | `egmc` |
 | selectable | `egk` | 后台保活 SDK 对接 | 无 |
 | selectable | `egw` | WebDAV 服务端 SDK 接入 / 使用 | 无 |
@@ -38,7 +38,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 
 - 环境变量 `EGDEV_SKILL_ROOTS`（`os.pathsep` 分隔）可覆盖 skill 根搜索路径；默认查 `~/.doubao/agent_mode/workspace/.user_skills`、`~/.doubao/agent_mode/workspace/.skills`、`~/.claude/skills`、`~/.codex/skills`。
 - 版本解析：`SKILL.md` frontmatter `metadata.version` → 回退 `description` 的 `V<版本> ·`。
-- 实测（2026-12-30）：`egdev list` 输出 11 行（8 selectable：egui / egm / egmc / egk / egw / egwc / egr / eglink + 3 fixed：egspec / egabout / eglc），版本实时读取；`egdev check` → `OK (8 selectable + 3 fixed)` exit 0；`--json` 正常。
+- 实测（2026-12-30，V5.2.1）：`egdev list` 输出 11 行（8 selectable：egui / egm / egmc / egk / egw / egwc / egr / eglink + 3 fixed：egspec / egabout / eglc），egm 行 CLI 列 `egmctl:ok`，版本实时读取；`egdev check` → `OK (8 selectable + 3 fixed)` exit 0；`--json` 正常。
 
 ## 3. 流程（5 步）
 
@@ -83,6 +83,7 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 | 版本 | 日期 | 变更 |
 |---|---|---|
 | V3.0.0–V4.0.0 | 2026-12-28/29 | 拆分纯调度 → 选型开放 → 立开发文档 → 触发词扩展 → 每次必调 interaction_ask → 继承 skill 上弹窗 → 子项目边界 → 纯 review 问题全改 → 移除索引子项目（详见 `docs/egdev-修复文档.md` 与 git 历史） |
+| V5.2.1 | 2026-12-30 | **旧表述修补 + egm CLI 声明（patch）**：SKILL.md 键 `C` 的不含固定项补齐为「egspec / egabout / eglc」；键 `CLI` 改「固定项 3 个（egspec / egabout / eglc）标 fixed」；`egdev.py` `list` 子命令 help 改「列出 8 个可勾选 + 3 固定项的名称 / 版本 / 负责面 / 安装状态」，egm 的 cli 由 `None` 改为 `egmctl`（`egdev list` 显示 `egmctl:ok`）；开发文档标题 / 版本行改到 V5.2.1、§1 表 egm CLI 填 `egmctl`；README 目录注释更新、安装节补齐 CLI 清单（egspec / egabout / egr / egmc / egwc / egmctl） |
 | V5.2.0 | 2026-12-30 | **固定项扩为 3 个 + 新增 egwc（minor）**：egabout、eglc 改为 fixed（同 egspec：每次执行、不参与勾选、不进弹窗）；新增 selectable `egwc`（WebDAV 客户端 SDK 接入 / 使用，CLI `egwc`，已安装 `.user_skills/egwc/SKILL.md`）；下辖 11 = 8 可勾选（egui / egm / egmc / egk / egw / egwc / egr / eglink）+ 3 固定（egspec / egabout / eglc）；流程固定项位置写明（egspec 继承检查 + 落规范；egabout / eglc 第 3 步固定执行）；`egdev.py` 调整并动态计数 `OK (8 selectable + 3 fixed)` |
 | V5.1.0 | 2026-12-30 | **下辖清单扩容（minor）**：新增可勾选 `egmc`（MCP 客户端 SDK 对接，CLI `egmc`）、`egw`（WebDAV 服务端 SDK 接入 / 使用）；下辖 8 → 10 个 = 9 可勾选 + 固定 egspec；`egdev.py` 增 SKILLS 条目与动态计数；description / 职责段 / 键 / 流程 / ASK / 红线同步 9/10 |
 | V5.0.2 | 2026-12-29 | **同步 eglink V3.6.2（patch）**：eglink 下辖子 skill 增补 `mcp-link`（easytier-mesh / adbd / mmcp / eginstall / mcp-link，均由 eglink 自己派，egdev 不列）；eglink 负责面改「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」；description / 职责段 / 键 / 红线 / README 同步 |
@@ -123,3 +124,11 @@ egdev 是**通用项目开发调度**（不限平台）：像 eglink 一样的�
 - `egs-lint` 0.4.4（spec EGS 4.1.3）：egdev V5.2.0 PASS（H1–H7；H4 程序化配套 `egdev.py` 1 项；description 905 字；5 步均含出口）。
 - 版本判定：固定项结构变化 + 新增下辖 skill → minor（5.2.0）。
 - CLI 实测：`egdev list` 11 行；`egdev check` → `OK (8 selectable + 3 fixed)` exit 0。
+
+## 13. V5.2.1 审查与验证（2026-12-30）
+
+- 改动（6 处旧表述 + egm CLI 声明）：① SKILL.md 键 `C` 补「不含固定项 egspec / egabout / eglc」；② SKILL.md 键 `CLI` 改「固定项 3 个（egspec / egabout / eglc）标 fixed」；③ `egdev.py` `list` help 改「列出 8 个可勾选 + 3 固定项的名称 / 版本 / 负责面 / 安装状态」，egm cli 改 `egmctl`；④ 开发文档标题与版本行改到 V5.2.1 正确表述、§1 表 egm CLI 填 `egmctl`；⑤ README 目录注释由 V5.0.0 改为 V5.2.1；⑥ README 安装节第 2 条补齐 egdev.py 声明的 CLI 清单（`egspec`、`egabout`、`egr`、`egmc`、`egwc`、`egmctl`）。
+- `egs-lint` 0.4.4（spec EGS 4.1.3）：egdev V5.2.1 PASS（H1–H7；H4 程序化配套 `egdev.py` 1 项；description 905 字；5 步均含出口；6941 B；sha256 `de71aa33fffc`）。
+- 完整 EGS 审查（DUTY / FM / 三律 / 键 / 自检 / 红线 / 触发判定）：通过，无残留旧数量 / 旧固定项表述。
+- 版本判定：修补旧表述与 CLI 声明，无行为变化 → patch（5.2.1）。
+- CLI 实测：`egdev list` 11 行，egm 行 `selectable egm 4.0.1 yes egmctl:ok`；`egdev check` → `OK (8 selectable + 3 fixed)` exit 0；`egdev --help` list 描述为新文案。
