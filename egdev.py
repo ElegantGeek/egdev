@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""egdev CLI：下辖 skill 清单（7 可勾选 + 固定 egspec）与缺失检查，零依赖。"""
+"""egdev CLI：下辖 skill 清单（9 可勾选 + 固定 egspec）与缺失检查，零依赖。"""
 import argparse
 import json
 import os
@@ -13,7 +13,9 @@ SKILLS = [
     ("selectable", "egui", None, "UI 组件 SDK 接入 / 使用"),
     ("selectable", "eglc", None, "日志 SDK 接入 / 使用"),
     ("selectable", "egm", None, "MCP 服务端 SDK 接入 / 配置"),
+    ("selectable", "egmc", "egmc", "MCP 客户端 SDK 对接"),
     ("selectable", "egk", None, "后台保活 SDK 对接"),
+    ("selectable", "egw", None, "WebDAV 服务端 SDK 接入 / 使用"),
     ("selectable", "egr", "egr", "发布流程 GitHub Release"),
     ("selectable", "egabout", "egabout", "关于页引用清单"),
     ("selectable", "eglink", None, "连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）"),
@@ -109,7 +111,9 @@ def cmd_check(args):
         for m in missing:
             print(f"egdev: 缺失 {m}", file=sys.stderr)
         return 1
-    print("egdev check: OK (7 selectable + 1 fixed)")
+    ns = sum(1 for k, _, _, _ in SKILLS if k == "selectable")
+    nf = sum(1 for k, _, _, _ in SKILLS if k == "fixed")
+    print(f"egdev check: OK ({ns} selectable + {nf} fixed)")
     return 0
 
 

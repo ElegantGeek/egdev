@@ -1,8 +1,8 @@
-# egdev 修复文档（V1.1.1 → V5.0.2）
+# egdev 修复文档（V1.1.1 → V5.1.0）
 
 - 日期：2026-12-27（V1.1.1–V2.1.1）；2026-12-28（V3.0.0 拆分重构）
 - 修复对象：`.user_skills/egdev/SKILL.md`（V3.0.0 起为纯调度）
-- 当前版本：V5.0.2（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link）
+- 当前版本：V5.1.0（V2.0.0 落地 R1–R15，V2.0.1 EGS 审查修补，V2.1.0 新增 R16，V2.1.1 EGS 4.0.0 审查精简，V3.0.0 拆分重构，V3.1.0 选型开放，V3.2.0 开发前先立开发文档，V3.2.1 触发词扩展，V3.3.0 必问弹窗，V3.3.1 EGS 审查修补，V3.4.0 继承 skill 上弹窗，V3.4.1 子项目边界明确，V3.5.0 纯 review 问题全改，V4.0.0 移除索引子项目，V5.0.0 大改回纯调度 + 固定下辖清单，V5.0.1 EGS 审查修补，V5.0.2 同步 eglink 下辖 mcp-link，V5.1.0 下辖扩容 egmc / egw）
 - 依据材料：
   - 「MiHomeMcp v1.6.1 复盘」— 开发过程与问题复盘（下称 **doc1**）
   - 「米家桥 v5.2.0 复盘」— 开发交付 & EGDEV 执行过程总结（下称 **doc2**）
@@ -434,3 +434,18 @@
 
 - 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查通过；`egdev list` role 更新；`egdev check` exit 0；eglink 本体未改动。
 - 状态：已落地（V5.0.2）。
+
+---
+
+## 18. V5.1.0 下辖清单扩容（egmc / egw）记录（minor）
+
+> 触发：用户要求（2026-12-30）——新增 skill 必须对接进 egdev 下辖清单，不能漏；盘点 `.user_skills` 新增 `egmc`（V1.0.2，MCP 客户端 SDK 对接，CLI `egmc`）与 `egw`（V1.3.0，WebDAV 服务端 SDK 接入 / 使用，无 PATH CLI）；mcp-link 仍归 eglink。
+
+| # | V5.0.2 现状 | V5.1.0 处理 | 落点 |
+|---|---|---|---|
+| AD1 | 下辖 8 个 = 7 可勾选 + 固定 egspec | 改为 10 个 = 9 可勾选（egui、eglc、egm、egmc、egk、egw、egr、egabout、eglink）+ 固定 egspec；eglink 子 skill 仍不列（easytier-mesh / adbd / mmcp / eginstall / mcp-link） | description、职责段、键、ASK、红线 |
+| AD2 | `egdev.py` SKILLS 7 条可勾选、`check` 写死 `7 selectable + 1 fixed` | 新增 `("selectable","egmc","egmc","MCP 客户端 SDK 对接")` 与 `("selectable","egw",None,"WebDAV 服务端 SDK 接入 / 使用")`；`check` 输出动态计数 → `OK (9 selectable + 1 fixed)`；`list` 实测 10 行 | egdev.py |
+| AD3 | README / 开发文档 / 修复文档写 8 个 / 7 可勾选 | 全部改 10 个 / 9 可勾选，补 V5.1.0 版本历史与审查记录（§11） | README、开发文档、修复文档 |
+
+- 复核：egs-lint 0.4.4（EGS 4.1.3）PASS；完整 EGS 审查通过；`egdev list` 10 行、`egdev check` exit 0。
+- 状态：已落地（V5.1.0）。

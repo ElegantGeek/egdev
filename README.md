@@ -1,10 +1,10 @@
 # egdev
 
-通用项目开发调度 skill（当前版本 V5.0.2，纯调度）：**固定下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall / mcp-link 由 eglink 自己派，egdev 不列。
+通用项目开发调度 skill（当前版本 V5.1.0，纯调度）：**固定下辖 10 个 skill = 9 个可勾选（egui / eglc / egm / egmc / egk / egw / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）**。egdev 只定先后、派活、如实报；不写业务代码、不抄下辖 skill 内容、不自判候选清单。eglink 的 easytier-mesh / adbd / mmcp / eginstall / mcp-link 由 eglink 自己派，egdev 不列。
 
 ## 定位与下辖清单
 
-- **可勾选（7）**：`egui`（UI 组件 SDK 接入 / 使用）、`eglc`（日志 SDK 接入 / 使用）、`egm`（MCP 服务端 SDK 接入 / 配置）、`egk`（后台保活 SDK 对接）、`egr`（发布流程 GitHub Release，CLI `egr`）、`egabout`（关于页引用清单，CLI `egabout`）、`eglink`（连接设备 / 装 APK / MCP 接入配置，其子 skill easytier-mesh / adbd / mmcp / eginstall / mcp-link 由它自己派）。
+- **可勾选（9）**：`egui`（UI 组件 SDK 接入 / 使用）、`eglc`（日志 SDK 接入 / 使用）、`egm`（MCP 服务端 SDK 接入 / 配置）、`egmc`（MCP 客户端 SDK 对接，CLI `egmc`）、`egk`（后台保活 SDK 对接）、`egw`（WebDAV 服务端 SDK 接入 / 使用）、`egr`（发布流程 GitHub Release，CLI `egr`）、`egabout`（关于页引用清单，CLI `egabout`）、`eglink`（连接设备 / 装 APK / MCP 接入配置，其子 skill easytier-mesh / adbd / mmcp / eginstall / mcp-link 由它自己派）。
 - **固定项（1）**：`egspec`（项目规范 `AGENTS.md` + `~/.egdev/projects.json` 登记，CLI `egspec`）——每次执行必经：第 1 步继承检查 → 第 4 步落规范 / 登记 / validate，不参与勾选。
 - 始终用各 skill 环境最新版，不写死版本号。
 
@@ -12,14 +12,14 @@
 
 | 命令 | 行为 | 退出码 |
 |---|---|---|
-| `egdev list` | 列 8 个下辖 skill：`kind`（selectable / fixed）`name` `version` `installed` `cli`（`cmd:ok|missing` 或 `-`）`role` | 0 |
+| `egdev list` | 列 10 个下辖 skill：`kind`（selectable / fixed）`name` `version` `installed` `cli`（`cmd:ok|missing` 或 `-`）`role` | 0 |
 | `egdev list --json` | 同上的 JSON 数组（`name / version / role / kind / installed / cli`） | 0 |
-| `egdev check` | 检查 8 个下辖 skill 是否已安装、声明的 CLI 是否可用；缺失报缺 | 0 齐全 / 1 缺失 / 2 用法错误 |
+| `egdev check` | 检查 10 个下辖 skill 是否已安装、声明的 CLI 是否可用；缺失报缺 | 0 齐全 / 1 缺失 / 2 用法错误 |
 
 ## 核心流程（5 步纯调度）
 
 1. **继承检查**：`egdev check`；调 `egspec show --project <目录>` 拿 `AGENTS.md` 已启用清单，用于第 2 步标「已启用」；`egspec` 失败退化读项目根 `AGENTS.md` 并在汇报注明。
-2. **询问（每次必调，不得跳过）**：`egdev list` 取 7 个可勾选 skill 的名称 / 版本 / 负责面；`interaction_ask` 弹窗列出**全部 7 个可勾选 skill**（已启用标「已启用」；egspec 固定项不列），用户多选本轮要用的 `C`；选项 >4 分多轮全部列完（1–4 题 × 每题 2–4 选项）；不能跳过、不能只正文问；未回复不继续、不改 `AGENTS.md`；`C` 为空停并如实报。
+2. **询问（每次必调，不得跳过）**：`egdev list` 取 9 个可勾选 skill 的名称 / 版本 / 负责面；`interaction_ask` 弹窗列出**全部 9 个可勾选 skill**（已启用标「已启用」；egspec 固定项不列），用户多选本轮要用的 `C`；选项 >4 分多轮全部列完（1–4 题 × 每题 2–4 选项）；不能跳过、不能只正文问；未回复不继续、不改 `AGENTS.md`；`C` 为空停并如实报。
 3. **执行**：对 `C` 内每个 skill 读环境最新 `SKILL.md`，按其自身流程 / CLI 走；多 skill / 可拆模块默认可并行子代理，主代理汇总集成校验；未实测 / 未构建记「待验证 / 遗留」。
 4. **落规范（固定）**：按 egspec 最新流程落 `AGENTS.md`（已启用 skill 填 `C`）、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`；出口 `validate PASS（全部必填块通过）` 且已登记；FAIL 补块重验，仍 FAIL 如实报。
 5. **汇报**：`C` 与各自负责面、各 skill 结果、未选 / 未采用项、待验证 / 遗留。
@@ -38,7 +38,7 @@
 
 ```
 .
-├── SKILL.md                  # egdev skill 本体（V5.0.2，纯调度）
+├── SKILL.md                  # egdev skill 本体（V5.1.0，纯调度）
 ├── egdev.py                  # 零依赖 python3 CLI（list / check）
 ├── README.md                 # 本说明
 ├── docs/
@@ -56,7 +56,8 @@
 
 ## 版本
 
-- **V5.0.2**（当前，2026-12-29）：同步 eglink V3.6.2——eglink 下辖子 skill 增补 `mcp-link`（共 easytier-mesh / adbd / mmcp / eginstall / mcp-link，由 eglink 自己派，egdev 不列）；eglink 负责面改「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」；SKILL / egdev.py / README / docs 同步。
+- **V5.1.0**（当前，2026-12-30）：**下辖清单扩容（minor）**——新增可勾选 skill `egmc`（MCP 客户端 SDK 对接，CLI `egmc`）与 `egw`（WebDAV 服务端 SDK 接入 / 使用），下辖 8 → 10 个 = 9 个可勾选（egui / eglc / egm / egmc / egk / egw / egr / egabout / eglink）+ 固定项 egspec；`egdev.py` 增两条、`egdev check` 数量动态计算；description / 职责段 / 键 / ASK / 红线同步为 9 可勾选 / 10 下辖（eglink 子 skill 仍不列）。
+- V5.0.2（2026-12-29）：同步 eglink V3.6.2——eglink 下辖子 skill 增补 `mcp-link`（共 easytier-mesh / adbd / mmcp / eginstall / mcp-link，由 eglink 自己派，egdev 不列）；eglink 负责面改「连接设备 / 装 APK / MCP 接入配置（子 skill 由它自己派）」；SKILL / egdev.py / README / docs 同步。
 - V5.0.1（2026-12-29）：EGS 审查修补——第 4 步落规范写明 `AGENTS.md` 已启用 skill 填 `C`、`egspec register --project <项目目录> --skills <C>`、`egspec validate --project <项目目录>`（补全 CLI 参数，消除歧义）；同步 egspec 文档步骤引用。
 - V5.0.0（2026-12-29）：**大改回纯调度 + 固定下辖清单（major）**——下辖 8 个 skill = 7 个可勾选（egui / eglc / egm / egk / egr / egabout / eglink）+ 固定项 egspec（每次执行、不参与勾选）；流程 5 步：egspec 继承检查 → 每次必调 interaction_ask 弹窗列全部 7 个可勾选 skill 多选确认 `C` → 按 `C` 内各 skill 最新版自身流程执行（默认可并行子代理）→ 固定走 egspec 落规范 / 登记 / validate → 汇报；新增 `egdev.py` CLI（`egdev list` / `list --json` / `egdev check`）；红线含只调度不内联替代、每次必调 interaction_ask、下辖清单固定这 8 个（eglink 子 skill 不列）、最新版、不写业务代码。
 - V4.0.0（2026-12-29）：移除索引子项目（major）——删掉旧索引 skill / CLI / 数据；流程 8 步；候选来源改环境 skill 清单；键删 `I`；数据只写 `~/.egdev/projects.json`、`AGENTS.md` 与 `D`。
